@@ -71,3 +71,13 @@ Stats, chart and activity are display-only sample numbers; wire them to the netw
 ## Hosting
 
 GitHub Pages, `main` branch, repository root.
+
+## Do not remove: Admitad verification tag
+
+`index.html` carries this line in `<head>`, for Admitad's ad-space verification on the account:
+
+```
+<meta name="mitgo-verification" content="d6830ccb-5d72-4823-bab0-f6d2e8bb20fc" />
+```
+
+It must stay permanently. Any rebuild of the homepage has to keep it, character for character.
