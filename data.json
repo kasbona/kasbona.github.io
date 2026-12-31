@@ -1,0 +1,471 @@
+{
+  "meta": {
+    "demo": true,
+    "network": "CPAGRIP",
+    "currency": "USD",
+    "siteOrigin": "https://kasbona.github.io",
+    "subIdParam": "s1",
+    "subIdMaxLength": 24,
+    "feedUpdated": "2026-12-31"
+  },
+  "categories": [
+    {
+      "id": "all",
+      "ar": "الكل",
+      "en": "All"
+    },
+    {
+      "id": "games",
+      "ar": "ألعاب",
+      "en": "Games"
+    },
+    {
+      "id": "apps",
+      "ar": "تطبيقات",
+      "en": "Apps"
+    },
+    {
+      "id": "finance",
+      "ar": "مالية",
+      "en": "Finance"
+    },
+    {
+      "id": "social",
+      "ar": "سوشيال",
+      "en": "Social"
+    },
+    {
+      "id": "shopping",
+      "ar": "تسوق",
+      "en": "Shopping"
+    }
+  ],
+  "offers": [
+    {
+      "id": "dragon-legend",
+      "name": "Dragon Legend",
+      "category": "games",
+      "payout": 1.2,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "AE",
+        "KW",
+        "QA",
+        "OM"
+      ],
+      "trackingUrl": "",
+      "epc": 0.084,
+      "cr": 9.2,
+      "icon": "🐉",
+      "badge": "hot",
+      "copy": {
+        "en": {
+          "cat": "Mobile game",
+          "desc": "New player sign-up"
+        },
+        "ar": {
+          "name": "Dragon Legend",
+          "cat": "لعبة موبايل",
+          "desc": "تسجيل لاعب جديد"
+        }
+      }
+    },
+    {
+      "id": "pocketpay-trial",
+      "name": "PocketPay Trial",
+      "category": "finance",
+      "payout": 3.4,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "AE",
+        "QA",
+        "US",
+        "GB"
+      ],
+      "trackingUrl": "",
+      "epc": 0.152,
+      "cr": 6.8,
+      "icon": "💳",
+      "badge": "new",
+      "copy": {
+        "en": {
+          "cat": "E-wallet",
+          "desc": "New account activation"
+        },
+        "ar": {
+          "name": "PocketPay Trial",
+          "cat": "محفظة إلكترونية",
+          "desc": "تفعيل حساب جديد"
+        }
+      }
+    },
+    {
+      "id": "photo-ai",
+      "name": "Photo AI Studio",
+      "category": "apps",
+      "payout": 0.85,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "AE",
+        "KW",
+        "BH",
+        "US",
+        "GB",
+        "DE"
+      ],
+      "trackingUrl": "",
+      "epc": 0.061,
+      "cr": 11.4,
+      "icon": "🪄",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Photo app",
+          "desc": "Install and open"
+        },
+        "ar": {
+          "name": "Photo AI Studio",
+          "cat": "تطبيق صور",
+          "desc": "تحميل وفتح التطبيق"
+        }
+      }
+    },
+    {
+      "id": "fit-tracker",
+      "name": "Fit Tracker Pro",
+      "category": "apps",
+      "payout": 1.05,
+      "currency": "USD",
+      "countries": [
+        "AE",
+        "KW",
+        "QA",
+        "US",
+        "DE"
+      ],
+      "trackingUrl": "",
+      "epc": 0.073,
+      "cr": 8.9,
+      "icon": "🏃",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Health & fitness",
+          "desc": "In-app sign-up"
+        },
+        "ar": {
+          "name": "Fit Tracker Pro",
+          "cat": "صحة ورياضة",
+          "desc": "تسجيل في التطبيق"
+        }
+      }
+    },
+    {
+      "id": "spin-cash",
+      "name": "Spin & Cash",
+      "category": "games",
+      "payout": 2.1,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "KW",
+        "QA",
+        "OM",
+        "BH"
+      ],
+      "trackingUrl": "",
+      "epc": 0.118,
+      "cr": 7.3,
+      "icon": "🎰",
+      "badge": "hot",
+      "copy": {
+        "en": {
+          "cat": "Casino game",
+          "desc": "First deposit"
+        },
+        "ar": {
+          "name": "Spin & Cash",
+          "cat": "لعبة كازينو",
+          "desc": "إيداع أول"
+        }
+      }
+    },
+    {
+      "id": "styledrop",
+      "name": "StyleDrop Fashion",
+      "category": "shopping",
+      "payout": 4.2,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "AE",
+        "GB",
+        "US",
+        "DE"
+      ],
+      "trackingUrl": "",
+      "epc": 0.196,
+      "cr": 4.6,
+      "icon": "🛍️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Online shopping",
+          "desc": "First order"
+        },
+        "ar": {
+          "name": "StyleDrop Fashion",
+          "cat": "تسوق أونلاين",
+          "desc": "أول أوردر"
+        }
+      }
+    },
+    {
+      "id": "socialboost",
+      "name": "SocialBoost Pro",
+      "category": "social",
+      "payout": 0.95,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "AE",
+        "KW",
+        "QA",
+        "US",
+        "GB"
+      ],
+      "trackingUrl": "",
+      "epc": 0.058,
+      "cr": 13.1,
+      "icon": "📈",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Social media",
+          "desc": "Tool sign-up"
+        },
+        "ar": {
+          "name": "SocialBoost Pro",
+          "cat": "سوشيال ميديا",
+          "desc": "تسجيل في الأداة"
+        }
+      }
+    },
+    {
+      "id": "loan-match",
+      "name": "Loan Match",
+      "category": "finance",
+      "payout": 5.6,
+      "currency": "USD",
+      "countries": [
+        "US",
+        "GB",
+        "DE"
+      ],
+      "trackingUrl": "",
+      "epc": 0.214,
+      "cr": 3.4,
+      "icon": "🏦",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Financial services",
+          "desc": "Qualified form"
+        },
+        "ar": {
+          "name": "Loan Match",
+          "cat": "خدمات مالية",
+          "desc": "استمارة مؤهلة"
+        }
+      }
+    },
+    {
+      "id": "quiz-arena",
+      "name": "Quiz Arena",
+      "category": "games",
+      "payout": 0.75,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "AE",
+        "KW",
+        "QA",
+        "BH",
+        "OM"
+      ],
+      "trackingUrl": "",
+      "epc": 0.049,
+      "cr": 14.8,
+      "icon": "🧠",
+      "badge": "new",
+      "copy": {
+        "en": {
+          "cat": "Quiz game",
+          "desc": "Complete first quiz"
+        },
+        "ar": {
+          "name": "Quiz Arena",
+          "cat": "لعبة أسئلة",
+          "desc": "إكمال أول كويز"
+        }
+      }
+    },
+    {
+      "id": "vpn-shield",
+      "name": "VPN Shield",
+      "category": "apps",
+      "payout": 1.8,
+      "currency": "USD",
+      "countries": [
+        "SA",
+        "AE",
+        "US",
+        "GB",
+        "DE"
+      ],
+      "trackingUrl": "",
+      "epc": 0.092,
+      "cr": 6.2,
+      "icon": "🛡️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Utilities",
+          "desc": "Free trial"
+        },
+        "ar": {
+          "name": "VPN Shield",
+          "cat": "أدوات",
+          "desc": "تجربة مجانية"
+        }
+      }
+    }
+  ],
+  "stats": [
+    {
+      "id": "balance",
+      "value": 48.2,
+      "prefix": "$",
+      "decimals": 2,
+      "delta": "+12.4%"
+    },
+    {
+      "id": "conversions",
+      "value": 1284,
+      "decimals": 0,
+      "delta": "+6.1%"
+    },
+    {
+      "id": "clicks",
+      "value": 3940,
+      "decimals": 0,
+      "delta": "+18.7%"
+    },
+    {
+      "id": "cr",
+      "value": 12.4,
+      "suffix": "%",
+      "decimals": 1,
+      "delta": "-0.8%",
+      "down": true
+    }
+  ],
+  "chart": [
+    {
+      "ar": "السبت",
+      "en": "Sat",
+      "clicks": 402
+    },
+    {
+      "ar": "الأحد",
+      "en": "Sun",
+      "clicks": 486
+    },
+    {
+      "ar": "الاتنين",
+      "en": "Mon",
+      "clicks": 451
+    },
+    {
+      "ar": "التلات",
+      "en": "Tue",
+      "clicks": 592
+    },
+    {
+      "ar": "الأربع",
+      "en": "Wed",
+      "clicks": 548
+    },
+    {
+      "ar": "الخميس",
+      "en": "Thu",
+      "clicks": 663
+    },
+    {
+      "ar": "الجمعة",
+      "en": "Fri",
+      "clicks": 701
+    }
+  ],
+  "activity": [
+    {
+      "time": "11:42",
+      "offer": "PocketPay Trial",
+      "country": "AE",
+      "status": "ok",
+      "payout": 3.4,
+      "currency": "USD"
+    },
+    {
+      "time": "11:18",
+      "offer": "Dragon Legend",
+      "country": "SA",
+      "status": "ok",
+      "payout": 1.2,
+      "currency": "USD"
+    },
+    {
+      "time": "10:55",
+      "offer": "Spin & Cash",
+      "country": "KW",
+      "status": "pend",
+      "payout": 2.1,
+      "currency": "USD"
+    },
+    {
+      "time": "10:31",
+      "offer": "Photo AI Studio",
+      "country": "QA",
+      "status": "ok",
+      "payout": 0.85,
+      "currency": "USD"
+    },
+    {
+      "time": "09:58",
+      "offer": "StyleDrop Fashion",
+      "country": "GB",
+      "status": "ok",
+      "payout": 4.2,
+      "currency": "USD"
+    },
+    {
+      "time": "09:20",
+      "offer": "Fit Tracker Pro",
+      "country": "US",
+      "status": "ok",
+      "payout": 1.05,
+      "currency": "USD"
+    },
+    {
+      "time": "08:47",
+      "offer": "Loan Match",
+      "country": "DE",
+      "status": "no",
+      "payout": 0,
+      "currency": "USD"
+    }
+  ]
+}

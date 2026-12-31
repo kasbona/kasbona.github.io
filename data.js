@@ -254,24 +254,26 @@ window.KASBONA_DATA = {
    ------------------------------------------------------------------
    Both the panel (app.js) and go.html load this file, so the rule for
    turning an offer plus a sub-id into a URL lives in exactly one place.
+   They read window.KASBONA_DATA at call time, so offers coming from
+   data.json are used without any extra wiring.
 ------------------------------------------------------------------ */
 window.KasbonaLink = (function () {
   "use strict";
 
-  var DATA = window.KASBONA_DATA || {};
-  var META = DATA.meta || {};
+  function data() { return window.KASBONA_DATA || {}; }
+  function meta() { return data().meta || {}; }
 
   /* A sub-id goes into someone else's URL, so keep it to a safe,
      predictable alphabet: letters, digits, dash and underscore. */
   function sanitizeSub(value) {
-    var max = META.subIdMaxLength || 24;
+    var max = meta().subIdMaxLength || 24;
     var s = String(value == null ? "" : value).replace(/[^A-Za-z0-9_-]+/g, "");
     s = s.replace(/^[-_]+/, "").replace(/[-_]+$/, "");
     return s.slice(0, max);
   }
 
   function offerById(id) {
-    var list = DATA.offers || [];
+    var list = data().offers || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
@@ -289,10 +291,10 @@ window.KasbonaLink = (function () {
   function build(offer, sub) {
     if (!offer) return "";
     var s = sanitizeSub(sub);
-    var param = META.subIdParam || "s1";
+    var param = meta().subIdParam || "s1";
 
     if (!isLive(offer)) {
-      return (META.siteOrigin || "") + "/go.html?o=" + encodeURIComponent(offer.id) +
+      return (meta().siteOrigin || "") + "/go.html?o=" + encodeURIComponent(offer.id) +
         (s ? "&s=" + encodeURIComponent(s) : "");
     }
 
@@ -308,4 +310,51 @@ window.KasbonaLink = (function () {
   }
 
   return { sanitizeSub: sanitizeSub, offerById: offerById, isLive: isLive, build: build };
+})();
+
+/* ------------------------------------------------------------------
+   Feed loader
+   ------------------------------------------------------------------
+   data.json is the live copy of the offers: the admin page writes it
+   and the panel reads it. The object above is the fallback, used when
+   that request fails, so the site still renders with no network, and
+   before the first save from the admin page.
+------------------------------------------------------------------ */
+window.KasbonaFeed = (function () {
+  "use strict";
+
+  var SOURCE = "data.json";
+
+  function valid(json) {
+    return !!(json && typeof json === "object" && Object.prototype.toString.call(json.offers) === "[object Array]");
+  }
+
+  function load(timeoutMs) {
+    var base = window.KASBONA_DATA || {};
+    if (typeof window.fetch !== "function") return Promise.resolve(base);
+
+    var controller = typeof window.AbortController === "function" ? new window.AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, timeoutMs || 2500);
+
+    return window.fetch(SOURCE + "?t=" + Date.now(), {
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      return res.ok ? res.json() : null;
+    }).then(function (json) {
+      if (!valid(json)) return base;
+      var merged = {};
+      Object.keys(base).forEach(function (k) { merged[k] = base[k]; });
+      Object.keys(json).forEach(function (k) { merged[k] = json[k]; });
+      if (!merged.meta) merged.meta = base.meta || {};
+      window.KASBONA_DATA = merged;
+      return merged;
+    }).catch(function () {
+      clearTimeout(timer);
+      return base;
+    });
+  }
+
+  return { load: load, source: SOURCE };
 })();

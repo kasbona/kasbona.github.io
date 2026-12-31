@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -56,118 +56,126 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=7"></script>
+<script src="data.js?v=8"></script>
 <script>
 (function () {
   "use strict";
-  var DATA = window.KASBONA_DATA || { offers: [] };
-  var LINK = window.KasbonaLink;
-  var params = new URLSearchParams(location.search);
-  var id = params.get("o") || "";
-  var sub = LINK ? LINK.sanitizeSub(params.get("s") || "") : "";
-  var lang = localStorage.getItem("kasbona.lang") === "ar" ? "ar" : "en";
-  var T = {
-    en: {
-      title: "Offer | Kasbona", back: "Back to the panel", copy: "Copy link", copied: "Copied",
-      note: "Preview link. This offer is not connected to a network yet, so this page only shows that the link works.",
-      liveNote: "Taking you to the offer. If nothing happens, use the button below.",
-      cont: "Continue to offer",
-      payout: "Payout", epc: "EPC", cr: "CR", missing: "No offer with that id",
-      brand: "Kasbona", brandSub: "Affiliate panel", demoPill: "Preview build",
-      footNote: "Preview build. Offer listings and figures on this site are placeholders, not real earnings.",
-      sub: "Sub-id"
-    },
-    ar: {
-      title: "عرض | كسبونة", back: "رجوع للوحة", copy: "نسخ الرابط", copied: "تم النسخ",
-      note: "رابط تجريبي: هذا العرض غير مربوط بشبكة بعد، والصفحة توضح فقط أن الرابط يعمل.",
-      liveNote: "بنوديك على العرض. لو الصفحة ما فتحتش، استخدم الزر تحت.",
-      cont: "افتح العرض",
-      payout: "العمولة", epc: "EPC", cr: "التحويل", missing: "لا يوجد عرض بهذا الرقم",
-      brand: "كسبونة", brandSub: "لوحة العمولة", demoPill: "نسخة تجريبية",
-      footNote: "نسخة تجريبية. العروض والأرقام هنا نماذج وليست أرباحًا حقيقية.",
-      sub: "اسم فرعي"
-    }
-  };
-  var L = T[lang];
+
+  var CURRENCY = { USD: "$", EUR: "\u20ac", GBP: "\u00a3" };
 
   function fmt(n, d) {
     var p = Number(n).toFixed(d).split(".");
     p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return p.join(".");
   }
-  var CURRENCY = { USD: "$", EUR: "\u20ac", GBP: "\u00a3" };
   function money(value, d, code) {
     var sym = CURRENCY[String(code || "USD").toUpperCase()] || (code ? code + " " : "$");
     return sym + fmt(value, d);
   }
 
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = L.title;
-  document.getElementById("langLabel").textContent = lang === "ar" ? "EN" : "ع";
-  document.getElementById("brandName").textContent = L.brand;
-  document.getElementById("brandSub").textContent = L.brandSub;
-  document.getElementById("demoPill").textContent = L.demoPill;
-  document.getElementById("footNote").textContent = L.footNote;
-  document.getElementById("backBtn").textContent = L.back;
-  document.getElementById("copyBtn").textContent = L.copy;
-  document.getElementById("demoNote").textContent = L.note;
-  document.getElementById("lblPayout").textContent = L.payout;
-  document.getElementById("lblEpc").textContent = L.epc;
-  document.getElementById("lblCr").textContent = L.cr;
+  function start() {
+    var LINK = window.KasbonaLink;
+    var params = new URLSearchParams(location.search);
+    var id = params.get("o") || "";
+    var sub = LINK ? LINK.sanitizeSub(params.get("s") || "") : "";
+    var lang = localStorage.getItem("kasbona.lang") === "ar" ? "ar" : "en";
+    var T = {
+      en: {
+        title: "Offer | Kasbona", back: "Back to the panel", copy: "Copy link", copied: "Copied",
+        note: "Preview link. This offer is not connected to a network yet, so this page only shows that the link works.",
+        liveNote: "Taking you to the offer. If nothing happens, use the button below.",
+        cont: "Continue to offer",
+        payout: "Payout", epc: "EPC", cr: "CR", missing: "No offer with that id",
+        brand: "Kasbona", brandSub: "Affiliate panel", demoPill: "Preview build",
+        footNote: "Preview build. Offer listings and figures on this site are placeholders, not real earnings.",
+        sub: "Sub-id"
+      },
+      ar: {
+        title: "عرض | كسبونة", back: "رجوع للوحة", copy: "نسخ الرابط", copied: "تم النسخ",
+        note: "رابط تجريبي: هذا العرض غير مربوط بشبكة بعد، والصفحة توضح فقط أن الرابط يعمل.",
+        liveNote: "بنوديك على العرض. لو الصفحة ما فتحتش، استخدم الزر تحت.",
+        cont: "افتح العرض",
+        payout: "العمولة", epc: "EPC", cr: "التحويل", missing: "لا يوجد عرض بهذا الرقم",
+        brand: "كسبونة", brandSub: "لوحة العمولة", demoPill: "نسخة تجريبية",
+        footNote: "نسخة تجريبية. العروض والأرقام هنا نماذج وليست أرباحًا حقيقية.",
+        sub: "اسم فرعي"
+      }
+    };
+    var L = T[lang];
 
-  var offer = LINK ? LINK.offerById(id) : null;
-  var target = offer ? LINK.build(offer, sub) : "";
-  var live = !!(offer && LINK.isLive(offer) && target);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = L.title;
+    document.getElementById("langLabel").textContent = lang === "ar" ? "EN" : "ع";
+    document.getElementById("brandName").textContent = L.brand;
+    document.getElementById("brandSub").textContent = L.brandSub;
+    document.getElementById("demoPill").textContent = L.demoPill;
+    document.getElementById("footNote").textContent = L.footNote;
+    document.getElementById("backBtn").textContent = L.back;
+    document.getElementById("copyBtn").textContent = L.copy;
+    document.getElementById("demoNote").textContent = L.note;
+    document.getElementById("lblPayout").textContent = L.payout;
+    document.getElementById("lblEpc").textContent = L.epc;
+    document.getElementById("lblCr").textContent = L.cr;
 
-  if (!offer) {
-    document.getElementById("offerName").textContent = L.missing;
-    document.getElementById("offerCat").textContent = "404";
-    document.getElementById("offerDesc").textContent = "";
-  } else {
-    var copy = (offer.copy && (offer.copy[lang] || offer.copy.en)) || {};
-    document.getElementById("offerName").textContent = copy.name || offer.name;
-    document.getElementById("offerCat").textContent = (copy.cat || offer.category || "") + (sub ? " · " + L.sub + ": " + sub : "");
-    document.getElementById("offerDesc").textContent = copy.desc || "";
-    document.getElementById("offerPayout").textContent = money(offer.payout, 2, offer.currency);
-    document.getElementById("offerEpc").textContent = offer.epc ? money(offer.epc, 3, offer.currency) : "-";
-    document.getElementById("offerCr").textContent = offer.cr ? fmt(offer.cr, 1) + "%" : "-";
-  }
+    var offer = LINK ? LINK.offerById(id) : null;
+    var target = offer ? LINK.build(offer, sub) : "";
+    var live = !!(offer && LINK.isLive(offer) && target);
 
-  /* A real network URL means this page is a redirect endpoint: send the
-     visitor to the offer with the sub-id attached. Offers without a
-     tracking URL keep the preview behaviour. */
-  if (live) {
-    document.getElementById("demoNote").textContent = L.liveNote;
-    var btn = document.getElementById("backBtn");
-    btn.href = target;
-    btn.textContent = L.cont;
-    btn.rel = "nofollow noopener";
-    try { window.location.replace(target); } catch (e) { /* button stays as the fallback */ }
-  }
-
-  document.getElementById("langToggle").addEventListener("click", function () {
-    localStorage.setItem("kasbona.lang", lang === "ar" ? "en" : "ar");
-    location.reload();
-  });
-
-  document.getElementById("copyBtn").addEventListener("click", function () {
-    var el = document.getElementById("toast");
-    var url = live ? target : location.href;
-    function done() {
-      el.textContent = L.copied;
-      el.classList.add("show");
-      setTimeout(function () { el.classList.remove("show"); }, 1600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, done);
+    if (!offer) {
+      document.getElementById("offerName").textContent = L.missing;
+      document.getElementById("offerCat").textContent = "404";
+      document.getElementById("offerDesc").textContent = "";
     } else {
-      var ta = document.createElement("textarea");
-      ta.value = url; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta); done();
+      var copy = (offer.copy && (offer.copy[lang] || offer.copy.en)) || {};
+      document.getElementById("offerName").textContent = copy.name || offer.name;
+      document.getElementById("offerCat").textContent = (copy.cat || offer.category || "") + (sub ? " · " + L.sub + ": " + sub : "");
+      document.getElementById("offerDesc").textContent = copy.desc || "";
+      document.getElementById("offerPayout").textContent = money(offer.payout, 2, offer.currency);
+      document.getElementById("offerEpc").textContent = offer.epc ? money(offer.epc, 3, offer.currency) : "-";
+      document.getElementById("offerCr").textContent = offer.cr ? fmt(offer.cr, 1) + "%" : "-";
     }
-  });
+
+    /* A real network URL means this page is a redirect endpoint: send the
+       visitor to the offer with the sub-id attached. Offers without a
+       tracking URL keep the preview behaviour. */
+    if (live) {
+      document.getElementById("demoNote").textContent = L.liveNote;
+      var btn = document.getElementById("backBtn");
+      btn.href = target;
+      btn.textContent = L.cont;
+      btn.rel = "nofollow noopener";
+      try { window.location.replace(target); } catch (e) { /* the button stays as the fallback */ }
+    }
+
+    document.getElementById("langToggle").addEventListener("click", function () {
+      localStorage.setItem("kasbona.lang", lang === "ar" ? "en" : "ar");
+      location.reload();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      var el = document.getElementById("toast");
+      var url = live ? target : location.href;
+      function done() {
+        el.textContent = L.copied;
+        el.classList.add("show");
+        setTimeout(function () { el.classList.remove("show"); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+  }
+
+  /* Offers come from data.json when it is reachable, so a link always
+     reflects what the admin page last saved. */
+  if (window.KasbonaFeed) window.KasbonaFeed.load(2000).then(start, start);
+  else start();
 })();
 </script>
 </body>

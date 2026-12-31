@@ -509,9 +509,17 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    renderAll();
-    setupGenerator();
-    setupReveal();
+    function boot() {
+      /* data.json wins when it is reachable: the admin page writes that
+         file. data.js stays as the fallback for an offline or missing
+         file, so the panel never renders empty. */
+      if (window.KASBONA_DATA) DATA = window.KASBONA_DATA;
+      renderAll();
+      setupGenerator();
+      setupReveal();
+    }
+    if (window.KasbonaFeed) window.KasbonaFeed.load(2500).then(boot, boot);
+    else boot();
 
     var toggle = document.getElementById("langToggle");
     if (toggle) {
