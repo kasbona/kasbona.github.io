@@ -82,81 +82,6 @@
       }
     },
     {
-      "id": "offer-75751",
-      "name": "ابدأ لعب الباكارات الآن!",
-      "category": "email-zip",
-      "payout": 0.17,
-      "currency": "USD",
-      "countries": [
-        "SA"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75751",
-      "epc": 0.011,
-      "cr": 5.6,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "أدخل بياناتك الآن للبدء."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "أدخل بياناتك الآن للبدء."
-        }
-      }
-    },
-    {
-      "id": "fitness-ai-75817",
-      "name": "Fitness AI مرحبًا بك في",
-      "category": "email-zip",
-      "payout": 2.18,
-      "currency": "USD",
-      "countries": [
-        "SA"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75817",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "أسهل طريقة للحفاظ على لياقتك هنا!"
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "أسهل طريقة للحفاظ على لياقتك هنا!"
-        }
-      }
-    },
-    {
-      "id": "offer-76085",
-      "name": "بث فيديو بلا حدود لعملاء موبايلي",
-      "category": "pin-submit",
-      "payout": 1.26,
-      "currency": "USD",
-      "countries": [
-        "SA"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76085",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "🔢",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "PIN submit",
-          "desc": "اشترك الآن برقم جوالك من موبايلي واستمتع بمشاهدة أحدث الفيديوهات مباشرة."
-        },
-        "ar": {
-          "cat": "إدخال رقم سري",
-          "desc": "اشترك الآن برقم جوالك من موبايلي واستمتع بمشاهدة أحدث الفيديوهات مباشرة."
-        }
-      }
-    },
-    {
       "id": "offer-74975",
       "name": "سجّل هدفين واحصل على عرض!",
       "category": "email-zip",
@@ -207,352 +132,52 @@
       }
     },
     {
-      "id": "offer-74324",
-      "name": "سجّل الآن في برنامج مكافآت العملات!",
-      "category": "email-zip",
-      "payout": 0.21,
-      "currency": "USD",
-      "countries": [
-        "KW"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=74324",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "أدخل بياناتك الآن لتحصل على مكافآت."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "أدخل بياناتك الآن لتحصل على مكافآت."
-        }
-      }
-    },
-    {
-      "id": "offer-74139",
-      "name": "شارك الآن لتحصل على مكافآت!",
+      "id": "offer-75751",
+      "name": "ابدأ لعب الباكارات الآن!",
       "category": "email-zip",
       "payout": 0.17,
       "currency": "USD",
       "countries": [
-        "QA"
+        "SA"
       ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=74139",
-      "epc": 0.0,
-      "cr": 0.0,
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75751",
+      "epc": 0.011,
+      "cr": 5.6,
       "icon": "✉️",
       "badge": null,
       "copy": {
         "en": {
           "cat": "Email / zip submit",
-          "desc": "أدخل معلوماتك الآن للبدء."
+          "desc": "أدخل بياناتك الآن للبدء."
         },
         "ar": {
           "cat": "تسجيل إيميل",
-          "desc": "أدخل معلوماتك الآن للبدء."
+          "desc": "أدخل بياناتك الآن للبدء."
         }
       }
     },
     {
-      "id": "offer-74137",
-      "name": "احصل على مكافآت مع صندوق الكنز!",
+      "id": "i-migliori-titoli-su-audible-76014",
+      "name": "I migliori titoli su Audible!",
       "category": "email-zip",
-      "payout": 0.17,
+      "payout": 6.84,
       "currency": "USD",
       "countries": [
-        "QA"
+        "IT"
       ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=74137",
-      "epc": 0.0,
-      "cr": 0.0,
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76014",
+      "epc": 0.271,
+      "cr": 3.4,
       "icon": "✉️",
       "badge": null,
       "copy": {
         "en": {
           "cat": "Email / zip submit",
-          "desc": "أدخل معلوماتك الآن للبدء."
+          "desc": "Offerta a tempo limitato! Abbonati direttamente ad Audible a soli 099 €!"
         },
         "ar": {
           "cat": "تسجيل إيميل",
-          "desc": "أدخل معلوماتك الآن للبدء."
-        }
-      }
-    },
-    {
-      "id": "offer-74305",
-      "name": "سجّل الآن في برنامج مكافآت العملات!",
-      "category": "email-zip",
-      "payout": 0.21,
-      "currency": "USD",
-      "countries": [
-        "BH"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=74305",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "أدخل بياناتك الآن لتحصل على مكافآت."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "أدخل بياناتك الآن لتحصل على مكافآت."
-        }
-      }
-    },
-    {
-      "id": "offer-75957",
-      "name": "العب أفضل الألعاب!",
-      "category": "email-zip",
-      "payout": 1.62,
-      "currency": "USD",
-      "countries": [
-        "OM"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75957",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "احصل على وصول غير محدود إلى أفضل الألعاب!"
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "احصل على وصول غير محدود إلى أفضل الألعاب!"
-        }
-      }
-    },
-    {
-      "id": "monopoly-go-75939",
-      "name": "Monopoly Go!",
-      "category": "email-zip",
-      "payout": 3.85,
-      "currency": "USD",
-      "countries": [
-        "US"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75939",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Install and reach board 2 on Monopoly Go!"
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Install and reach board 2 on Monopoly Go!"
-        }
-      }
-    },
-    {
-      "id": "get-100-to-spend-at-jersey-m-75134",
-      "name": "Get $100 to Spend at Jersey Mikes!",
-      "category": "email-zip",
-      "payout": 2.73,
-      "currency": "USD",
-      "countries": [
-        "US"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75134",
-      "epc": 0.032,
-      "cr": 1.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Enter your information now to get started."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Enter your information now to get started."
-        }
-      }
-    },
-    {
-      "id": "get-100-to-spend-on-nike-75218",
-      "name": "Get $100 to Spend on Nike!",
-      "category": "email-zip",
-      "payout": 2.99,
-      "currency": "USD",
-      "countries": [
-        "US"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75218",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Enter your information now for a chance to win."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Enter your information now for a chance to win."
-        }
-      }
-    },
-    {
-      "id": "get-rewarded-after-you-spin-73393",
-      "name": "Get Rewarded After You Spin the Wheel!",
-      "category": "email-zip",
-      "payout": 0.47,
-      "currency": "USD",
-      "countries": [
-        "GB"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=73393",
-      "epc": 0.041,
-      "cr": 7.6,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Enter your information now get started."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Enter your information now get started."
-        }
-      }
-    },
-    {
-      "id": "win-a-750-asda-voucher-76105",
-      "name": "Win a £750 Asda Voucher!",
-      "category": "email-zip",
-      "payout": 1.71,
-      "currency": "USD",
-      "countries": [
-        "GB"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76105",
-      "epc": 0.033,
-      "cr": 1.7,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Complete the quick quiz and enter the prize draw for your chance to win a £750 Asda voucher."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Complete the quick quiz and enter the prize draw for your chance to win a £750 Asda voucher."
-        }
-      }
-    },
-    {
-      "id": "get-access-to-your-bonus-now-72069",
-      "name": "Get access to your Bonus Now!",
-      "category": "email-zip",
-      "payout": 0.49,
-      "currency": "USD",
-      "countries": [
-        "CA"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=72069",
-      "epc": 0.178,
-      "cr": 30.8,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Enter your information now for a chance to win."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Enter your information now for a chance to win."
-        }
-      }
-    },
-    {
-      "id": "install-and-access-the-lates-39689",
-      "name": "Install and Access the Latest Opera GX!",
-      "category": "email-zip",
-      "payout": 2.39,
-      "currency": "USD",
-      "countries": [
-        "CA"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=39689",
-      "epc": 0.07,
-      "cr": 2.5,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Download now to get started."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Download now to get started."
-        }
-      }
-    },
-    {
-      "id": "see-whats-in-your-treasure-b-71848",
-      "name": "See whats in your Treasure Box!",
-      "category": "email-zip",
-      "payout": 0.47,
-      "currency": "USD",
-      "countries": [
-        "AU"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=71848",
-      "epc": 0.155,
-      "cr": 28.1,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "Enter your information now for a chance to win."
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "Enter your information now for a chance to win."
-        }
-      }
-    },
-    {
-      "id": "sign-up-for-freecash-76197",
-      "name": "Sign Up for Freecash!",
-      "category": "email-zip",
-      "payout": 17.11,
-      "currency": "USD",
-      "countries": [
-        "AU"
-      ],
-      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76197",
-      "epc": 0.0,
-      "cr": 0.0,
-      "icon": "✉️",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Email / zip submit",
-          "desc": "SignUp in Freecash play games and make your first purchase of 1$!"
-        },
-        "ar": {
-          "cat": "تسجيل إيميل",
-          "desc": "SignUp in Freecash play games and make your first purchase of 1$!"
+          "desc": "Offerta a tempo limitato! Abbonati direttamente ad Audible a soli 099 €!"
         }
       }
     },
@@ -582,6 +207,131 @@
       }
     },
     {
+      "id": "get-access-to-your-bonus-now-72069",
+      "name": "Get access to your Bonus Now!",
+      "category": "email-zip",
+      "payout": 0.49,
+      "currency": "USD",
+      "countries": [
+        "CA"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=72069",
+      "epc": 0.178,
+      "cr": 30.8,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Enter your information now for a chance to win."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Enter your information now for a chance to win."
+        }
+      }
+    },
+    {
+      "id": "volledige-online-bescherming-76075",
+      "name": "Volledige online bescherming",
+      "category": "mobile-install",
+      "payout": 1.19,
+      "currency": "USD",
+      "countries": [
+        "BE"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76075",
+      "epc": 0.163,
+      "cr": 11.6,
+      "icon": "📱",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Mobile install",
+          "desc": "Installeer Avast-antivirus en blijf volledig beschermd online!"
+        },
+        "ar": {
+          "cat": "تثبيت تطبيق",
+          "desc": "Installeer Avast-antivirus en blijf volledig beschermd online!"
+        }
+      }
+    },
+    {
+      "id": "see-whats-in-your-treasure-b-71848",
+      "name": "See whats in your Treasure Box!",
+      "category": "email-zip",
+      "payout": 0.47,
+      "currency": "USD",
+      "countries": [
+        "AU"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=71848",
+      "epc": 0.155,
+      "cr": 28.1,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Enter your information now for a chance to win."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Enter your information now for a chance to win."
+        }
+      }
+    },
+    {
+      "id": "jetzt-ihre-mystery-box-anseh-70955",
+      "name": "Jetzt Ihre Mystery Box ansehen!",
+      "category": "email-zip",
+      "payout": 0.25,
+      "currency": "USD",
+      "countries": [
+        "CH"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=70955",
+      "epc": 0.138,
+      "cr": 45.8,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Gib jetzt deine Daten ein und gewinne."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Gib jetzt deine Daten ein und gewinne."
+        }
+      }
+    },
+    {
+      "id": "alt-i-ett-beskyttelse-pa-net-76067",
+      "name": "Alt-i-ett-beskyttelse på nett",
+      "category": "mobile-install",
+      "payout": 0.68,
+      "currency": "USD",
+      "countries": [
+        "NO"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76067",
+      "epc": 0.114,
+      "cr": 14.3,
+      "icon": "📱",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Mobile install",
+          "desc": "Installer Avast antivirus og hold deg fullstendig beskyttet på nettet!"
+        },
+        "ar": {
+          "cat": "تثبيت تطبيق",
+          "desc": "Installer Avast antivirus og hold deg fullstendig beskyttet på nettet!"
+        }
+      }
+    },
+    {
       "id": "protegez-vous-en-ligne-avec-76071",
       "name": "Protégez-vous en ligne avec Avast One",
       "category": "mobile-install",
@@ -607,6 +357,81 @@
       }
     },
     {
+      "id": "happy-new-year-76172",
+      "name": "Happy New Year!",
+      "category": "email-zip",
+      "payout": 0.43,
+      "currency": "USD",
+      "countries": [
+        "AU"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76172",
+      "epc": 0.094,
+      "cr": 18.8,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Click to claim your New Year treasure!"
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Click to claim your New Year treasure!"
+        }
+      }
+    },
+    {
+      "id": "kaffa-skydd-med-avast-one-76064",
+      "name": "kaffa skydd med Avast One",
+      "category": "mobile-install",
+      "payout": 1.19,
+      "currency": "USD",
+      "countries": [
+        "SE"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76064",
+      "epc": 0.088,
+      "cr": 6.3,
+      "icon": "📱",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Mobile install",
+          "desc": "Installera Avast antivirus och håll dig helt skyddad online!"
+        },
+        "ar": {
+          "cat": "تثبيت تطبيق",
+          "desc": "Installera Avast antivirus och håll dig helt skyddad online!"
+        }
+      }
+    },
+    {
+      "id": "get-the-latest-gaming-browse-39688",
+      "name": "Get the Latest Gaming Browser Now!",
+      "category": "email-zip",
+      "payout": 1.76,
+      "currency": "USD",
+      "countries": [
+        "AU"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=39688",
+      "epc": 0.075,
+      "cr": 3.7,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Enter your information now to get started."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Enter your information now to get started."
+        }
+      }
+    },
+    {
       "id": "obten-proteccion-con-avast-o-76065",
       "name": "Obtén protección con Avast One",
       "category": "mobile-install",
@@ -628,6 +453,206 @@
         "ar": {
           "cat": "تثبيت تطبيق",
           "desc": "¡Instala el antivirus Avast y mantente totalmente protegido en línea!"
+        }
+      }
+    },
+    {
+      "id": "install-and-access-the-lates-39689",
+      "name": "Install and Access the Latest Opera GX!",
+      "category": "email-zip",
+      "payout": 2.39,
+      "currency": "USD",
+      "countries": [
+        "CA"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=39689",
+      "epc": 0.07,
+      "cr": 2.5,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Download now to get started."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Download now to get started."
+        }
+      }
+    },
+    {
+      "id": "jetzt-fur-coin-rewards-anmel-74337",
+      "name": "Jetzt für Coin Rewards anmelden!",
+      "category": "email-zip",
+      "payout": 0.22,
+      "currency": "USD",
+      "countries": [
+        "CH"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=74337",
+      "epc": 0.06,
+      "cr": 22.2,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Geben Sie jetzt Ihre Daten ein und erhalten Sie Ihre Belohnung."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Geben Sie jetzt Ihre Daten ein und erhalten Sie Ihre Belohnung."
+        }
+      }
+    },
+    {
+      "id": "get-the-best-rewards-with-ta-73706",
+      "name": "Get the Best Rewards With Tap Rewards!",
+      "category": "email-zip",
+      "payout": 0.43,
+      "currency": "USD",
+      "countries": [
+        "AU"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=73706",
+      "epc": 0.056,
+      "cr": 11.1,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Enter your information now to get started."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Enter your information now to get started."
+        }
+      }
+    },
+    {
+      "id": "procurez-vous-votre-boite-my-70907",
+      "name": "Procurez-vous votre Boîte Mystère !",
+      "category": "email-zip",
+      "payout": 0.26,
+      "currency": "USD",
+      "countries": [
+        "FR"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=70907",
+      "epc": 0.053,
+      "cr": 17.4,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Saisissez vos informations maintenant pour avoir une chance de gagner."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Saisissez vos informations maintenant pour avoir une chance de gagner."
+        }
+      }
+    },
+    {
+      "id": "protezione-tutto-in-uno-onli-76070",
+      "name": "Protezione tutto in uno online",
+      "category": "mobile-install",
+      "payout": 0.51,
+      "currency": "USD",
+      "countries": [
+        "IT"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=76070",
+      "epc": 0.047,
+      "cr": 7.9,
+      "icon": "📱",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Mobile install",
+          "desc": "Installa l'antivirus Avast e rimani completamente protetto online!"
+        },
+        "ar": {
+          "cat": "تثبيت تطبيق",
+          "desc": "Installa l'antivirus Avast e rimani completamente protetto online!"
+        }
+      }
+    },
+    {
+      "id": "repondez-a-des-sondages-sur-74870",
+      "name": "Répondez à des sondages sur King Opinion !",
+      "category": "pin-submit",
+      "payout": 1.24,
+      "currency": "USD",
+      "countries": [
+        "FR"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=74870",
+      "epc": 0.046,
+      "cr": 3.2,
+      "icon": "🔢",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "PIN submit",
+          "desc": "Saisissez vos informations dès maintenant pour être récompensé."
+        },
+        "ar": {
+          "cat": "إدخال رقم سري",
+          "desc": "Saisissez vos informations dès maintenant pour être récompensé."
+        }
+      }
+    },
+    {
+      "id": "verifieer-uw-identiteit-om-a-75523",
+      "name": "Verifieer uw identiteit om aan de slag te gaan!",
+      "category": "pin-submit",
+      "payout": 0.86,
+      "currency": "USD",
+      "countries": [
+        "NL"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=75523",
+      "epc": 0.045,
+      "cr": 4.5,
+      "icon": "🔢",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "PIN submit",
+          "desc": "Vul nu uw gegevens in en maak kans om te winnen."
+        },
+        "ar": {
+          "cat": "إدخال رقم سري",
+          "desc": "Vul nu uw gegevens in en maak kans om te winnen."
+        }
+      }
+    },
+    {
+      "id": "bekijk-nu-wat-er-in-je-schat-71970",
+      "name": "Bekijk nu wat er in je schatkist zit!",
+      "category": "email-zip",
+      "payout": 0.21,
+      "currency": "USD",
+      "countries": [
+        "NL"
+      ],
+      "trackingUrl": "https://www.cpagrip.com/show.php?l=0&u=2571846&id=71970",
+      "epc": 0.043,
+      "cr": 17.2,
+      "icon": "✉️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Email / zip submit",
+          "desc": "Voer nu je gegevens in om kans te maken om te winnen."
+        },
+        "ar": {
+          "cat": "تسجيل إيميل",
+          "desc": "Voer nu je gegevens in om kans te maken om te winnen."
         }
       }
     }

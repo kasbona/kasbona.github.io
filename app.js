@@ -175,7 +175,7 @@
     });
   }
   var GULF = { SA: 1, AE: 1, KW: 1, QA: 1, BH: 1, OM: 1 };
-  var WEST = { US: 1, GB: 1, DE: 1, FR: 1, CA: 1, AU: 1, NL: 1, IT: 1, ES: 1 };
+  var WEST = { US: 1, GB: 1, DE: 1, FR: 1, CA: 1, AU: 1, NL: 1, IT: 1, ES: 1, SE: 1, NO: 1, DK: 1, IE: 1, CH: 1, AT: 1, BE: 1, PT: 1, FI: 1 };
   function feed() { return DATA.offers || []; }
   function countryOf(o) { return (o.countries && o.countries[0]) || ""; }
   function currency() { return (DATA.meta && DATA.meta.currency) || "USD"; }
