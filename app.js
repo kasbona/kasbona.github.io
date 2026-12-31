@@ -167,6 +167,17 @@
   function offerCat(offer) {
     return copyOf(offer).cat || (offer && offer.category) || "";
   }
+  /* Show whose program it is, except for the network whose name the site
+     does not use in copy. */
+  function netTag(offer) {
+    var n = offer && offer.network;
+    if (!n || /^cpa/i.test(n)) return "";
+    return ' · <span class="net">' + esc(n) + "</span>";
+  }
+  function payoutCell(offer) {
+    if (offer && offer.payoutLabel) return esc(offer.payoutLabel);
+    return esc(money(offer.payout, 2, offer.currency));
+  }
 
   /* Network text lands in HTML, so escape it on the way in. */
   function esc(v) {
@@ -319,13 +330,13 @@
           '<span class="offer-icon" aria-hidden="true">' + o.icon + "</span>" +
           '<div style="min-width:0">' +
             '<div class="offer-name">' + esc(offerName(o)) + "</div>" +
-            '<div class="offer-cat">' + esc(offerCat(o)) + "</div>" +
+            '<div class="offer-cat">' + esc(offerCat(o)) + netTag(o) + "</div>" +
           "</div>" + badge +
         "</div>" +
         '<div class="offer-nums">' +
-          '<div class="offer-num"><span>' + t("payoutLbl") + '</span><b class="pay">' + money(o.payout, 2, o.currency) + "</b></div>" +
-          '<div class="offer-num"><span>' + t("epcLbl") + "</span><b>" + money(o.epc, 3, o.currency) + "</b></div>" +
-          '<div class="offer-num"><span>' + t("crLbl") + "</span><b>" + fmt(o.cr, 2) + "%</b></div>" +
+          '<div class="offer-num"><span>' + t("payoutLbl") + '</span><b class="pay">' + payoutCell(o) + "</b></div>" +
+          '<div class="offer-num"><span>' + t("epcLbl") + "</span><b>" + (o.epc ? esc(money(o.epc, 3, o.currency)) : "-") + "</b></div>" +
+          '<div class="offer-num"><span>' + t("crLbl") + "</span><b>" + (o.cr ? esc(fmt(o.cr, 2)) + "%" : "-") + "</b></div>" +
         "</div>" +
         '<div class="offer-foot">' +
           '<button class="btn btn-primary" type="button" data-make="' + o.id + '">' + t("makeLink") + "</button>" +
@@ -359,7 +370,7 @@
     DATA.offers.forEach(function (o) {
       var opt = document.createElement("option");
       opt.value = o.id;
-      opt.textContent = offerName(o) + " · " + money(o.payout, 2, o.currency);
+      opt.textContent = offerName(o) + " · " + (o.payoutLabel || money(o.payout, 2, o.currency));
       sel.appendChild(opt);
     });
   }

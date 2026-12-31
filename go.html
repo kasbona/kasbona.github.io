@@ -129,7 +129,7 @@
       document.getElementById("offerName").textContent = copy.name || offer.name;
       document.getElementById("offerCat").textContent = (copy.cat || offer.category || "") + (sub ? " · " + L.sub + ": " + sub : "");
       document.getElementById("offerDesc").textContent = copy.desc || "";
-      document.getElementById("offerPayout").textContent = money(offer.payout, 2, offer.currency);
+      document.getElementById("offerPayout").textContent = offer.payoutLabel || money(offer.payout, 2, offer.currency);
       document.getElementById("offerEpc").textContent = offer.epc ? money(offer.epc, 3, offer.currency) : "-";
       document.getElementById("offerCr").textContent = offer.cr ? fmt(offer.cr, 2) + "%" : "-";
     }

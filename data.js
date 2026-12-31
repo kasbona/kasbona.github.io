@@ -58,6 +58,16 @@ window.KASBONA_DATA = {
       "id": "pin-submit",
       "ar": "إدخال رقم سري",
       "en": "PIN submit"
+    },
+    {
+      "id": "shopping",
+      "ar": "تسوق",
+      "en": "Shopping"
+    },
+    {
+      "id": "travel",
+      "ar": "سفر",
+      "en": "Travel"
     }
   ],
   "offers": [
@@ -708,6 +718,298 @@ window.KASBONA_DATA = {
         "ar": {
           "cat": "تسجيل إيميل",
           "desc": "Voer nu je gegevens in om kans te maken om te winnen."
+        }
+      }
+    },
+    {
+      "id": "eyewa-admitad",
+      "name": "Eyewa",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE",
+        "SA",
+        "KW",
+        "QA",
+        "OM"
+      ],
+      "trackingUrl": "https://dorinebeaumont.com/g/5brfq9vg0i134cf9e99db7da7466f8/?ulp=https%3A%2F%2Feyewa.com%2F",
+      "payoutLabel": "3.50%-17.50%",
+      "commission": "3.50% -17.50% per paid order",
+      "cr": 0.95,
+      "icon": "👓",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 3.50% -17.50% per paid order on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 3.50% -17.50% per paid order على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "dkny-admitad",
+      "name": "DKNY",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE",
+        "SA",
+        "KW"
+      ],
+      "trackingUrl": "https://plrvq.com/g/o8vhdobxgs134cf9e99d414deb9469/?ulp=https%3A%2F%2Fdkny.com.kw%2F",
+      "payoutLabel": "10.50%",
+      "commission": "10.50%",
+      "cr": 1.1,
+      "icon": "👗",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 10.50% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 10.50% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "reebok-admitad",
+      "name": "Reebok",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE",
+        "SA"
+      ],
+      "trackingUrl": "https://ficca2021.com/g/c03arsuvru134cf9e99df3199c6ed1/?ulp=https%3A%2F%2Fwww.reebok.ae%2F",
+      "payoutLabel": "3.50%-5.25%",
+      "commission": "3.50% -5.25%",
+      "cr": 0.8,
+      "icon": "👟",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 3.50% -5.25% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 3.50% -5.25% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "diesel-admitad",
+      "name": "Diesel",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE",
+        "SA",
+        "KW"
+      ],
+      "trackingUrl": "https://bywiola.com/g/idw1vvlz5l134cf9e99d8716e55fa2/?ulp=https%3A%2F%2Fae.diesel.com%2Fae_en",
+      "payoutLabel": "4.20%",
+      "commission": "4.20%",
+      "cr": 0.0,
+      "icon": "👖",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 4.20% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 4.20% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "nazih-admitad",
+      "name": "Nazih",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "SA"
+      ],
+      "trackingUrl": "https://wpmsx.com/g/ymc795qmu0134cf9e99d6cde95af8d/?ulp=https%3A%2F%2Fnazih.sa%2F",
+      "payoutLabel": "3.50%",
+      "commission": "3.50%",
+      "cr": 2.1,
+      "icon": "🧴",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 3.50% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 3.50% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "sedarglobal-admitad",
+      "name": "Sedarglobal",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE",
+        "SA",
+        "OM",
+        "BH"
+      ],
+      "trackingUrl": "https://grfpr.com/g/271utp80e2134cf9e99d98c772a893/?ulp=https%3A%2F%2Fwww.sedarglobal.com%2F",
+      "payoutLabel": "3.50%",
+      "commission": "3.50%",
+      "cr": 0.2,
+      "icon": "🛋️",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 3.50% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 3.50% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "alibaba-admitad",
+      "name": "Alibaba",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE",
+        "SA",
+        "KW",
+        "QA",
+        "BH",
+        "OM"
+      ],
+      "trackingUrl": "https://rzekl.com/g/pm1aev55cl134cf9e99d219aa26f6f/?ulp=https%3A%2F%2Fwww.alibaba.com%2F",
+      "payoutLabel": "2.10%-5.60%",
+      "commission": "2.10% -5.60%",
+      "cr": 0.2,
+      "icon": "📦",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 2.10% -5.60% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 2.10% -5.60% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "chicme-admitad",
+      "name": "ChicMe",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE",
+        "SA",
+        "KW",
+        "QA",
+        "BH",
+        "OM"
+      ],
+      "trackingUrl": "https://rzekl.com/g/gf807z8tar134cf9e99d312b8f391a/?ulp=https%3A%2F%2Fwww.chicme.com%2F",
+      "payoutLabel": "12%",
+      "commission": "12%",
+      "cr": 0.2,
+      "icon": "👚",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 12% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 12% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "lg-saudi-admitad",
+      "name": "LG Saudi",
+      "category": "shopping",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "SA"
+      ],
+      "trackingUrl": "https://zejcl.com/g/efmcw9mw1i134cf9e99dc31d685009/?ulp=https%3A%2F%2Fwww.lg.com%2F",
+      "payoutLabel": "2.10%",
+      "commission": "2.10%",
+      "cr": 0.1,
+      "icon": "📺",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Shopping",
+          "desc": "Commission 2.10% on a paid order."
+        },
+        "ar": {
+          "cat": "تسوق",
+          "desc": "عمولة 2.10% على الطلب المدفوع."
+        }
+      }
+    },
+    {
+      "id": "palazzo-versace-dubai-admitad",
+      "name": "Palazzo Versace Dubai",
+      "category": "travel",
+      "payout": null,
+      "currency": "USD",
+      "network": "Admitad",
+      "countries": [
+        "AE"
+      ],
+      "trackingUrl": "https://xmknb.com/g/6z621dqopy134cf9e99d080b20079f/?ulp=https%3A%2F%2Fwww.palazzoversace.ae%2F",
+      "payoutLabel": "9%",
+      "commission": "9%",
+      "cr": 0.0,
+      "icon": "🏨",
+      "badge": null,
+      "copy": {
+        "en": {
+          "cat": "Travel",
+          "desc": "Commission 9% on a paid order."
+        },
+        "ar": {
+          "cat": "سفر",
+          "desc": "عمولة 9% على الطلب المدفوع."
         }
       }
     }
