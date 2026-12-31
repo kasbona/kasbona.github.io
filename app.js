@@ -162,6 +162,7 @@
   }
   function offerCat(offer) {
     return copyOf(offer).cat || (offer && offer.category) || "";
+  }
 
   /* Network text lands in HTML, so escape it on the way in. */
   function esc(v) {
@@ -180,7 +181,6 @@
   function catLabel(id) {
     var c = (DATA.categories || []).filter(function (x) { return x.id === id; })[0];
     return c ? pick(c) : (id || "");
-  }
   }
 
   /* ---------- static text ---------- */

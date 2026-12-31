@@ -53,6 +53,11 @@ window.KASBONA_DATA = {
       "id": "mobile-install",
       "ar": "تثبيت تطبيق",
       "en": "Mobile install"
+    },
+    {
+      "id": "pin-submit",
+      "ar": "إدخال رقم سري",
+      "en": "PIN submit"
     }
   ],
   "offers": [
