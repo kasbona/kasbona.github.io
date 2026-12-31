@@ -1,4 +1,4 @@
-/* Kasbona panel — rendering, language toggle, motion. Plain JS, no dependencies. */
+/* Kasbona panel · rendering, language toggle, motion. Plain JS, no dependencies. */
 (function () {
   "use strict";
 
@@ -8,8 +8,8 @@
   var I18N = {
     ar: {
       lang: "ar",
-      title: "كسبونة — لوحة العروض واللينكات",
-      desc: "كسبونة: لوحة عروض للتسويق بالعمولة — عروض جاهزة، مولّد لينكات، وإحصائيات النقرات والأرباح.",
+      title: "كسبونة · لوحة العروض واللينكات",
+      desc: "كسبونة: لوحة عروض للتسويق بالعمولة، عروض جاهزة، مولّد لينكات، وإحصائيات النقرات والأرباح.",
       brand: "كسبونة",
       brandSub: "لوحة العروض",
       demoPill: "نسخة تجريبية",
@@ -64,7 +64,7 @@
     },
     en: {
       lang: "en",
-      title: "Kasbona — offers, links and stats",
+      title: "Kasbona · offers, links and stats",
       desc: "Kasbona affiliate panel: ready-made offers, a link generator, and click and earnings stats.",
       brand: "Kasbona",
       brandSub: "Offers panel",
@@ -407,7 +407,7 @@
         "<td>" + r.offer + "</td>" +
         "<td>" + r.country + "</td>" +
         '<td><span class="st ' + r.status + '">' + t("st_" + r.status) + "</span></td>" +
-        '<td class="pay-cell' + (r.payout ? "" : " zero") + '">' + (r.payout ? "$" + fmt(r.payout, 2) : "—") + "</td>";
+        '<td class="pay-cell' + (r.payout ? "" : " zero") + '">' + (r.payout ? "$" + fmt(r.payout, 2) : "-") + "</td>";
       body.appendChild(tr);
     });
   }

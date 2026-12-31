@@ -389,6 +389,8 @@ html[dir="ltr"] .field select{background-position:calc(100% - 18px) 50%,calc(100
 
 @media(max-width:520px){
   .act-table{font-size:.76rem}
+  .gen-out-row input{font-size:.72rem;padding:10px 9px}
+  .gen-out-row .btn{padding:10px 12px;font-size:.82rem}
   .act-table th,.act-table td{padding:9px 7px}
   .bar{max-width:26px}
 }
