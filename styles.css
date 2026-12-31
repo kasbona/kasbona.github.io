@@ -104,6 +104,8 @@ main{
   padding:clamp(18px,4vw,34px) clamp(14px,4vw,34px) 60px;
   display:flex;flex-direction:column;gap:clamp(28px,6vw,52px);
 }
+[id]{scroll-margin-top:78px}
+
 .section-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .section-head h2{margin:0}
 .tag{
