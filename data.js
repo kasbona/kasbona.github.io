@@ -728,6 +728,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -759,6 +760,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -788,6 +790,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA"
@@ -816,6 +819,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -845,6 +849,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "SA"
       ],
@@ -872,6 +877,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -902,6 +908,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -934,6 +941,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -966,6 +974,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "SA"
       ],
@@ -993,6 +1002,7 @@ window.KASBONA_DATA = {
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE"
       ],
@@ -1058,7 +1068,7 @@ window.KasbonaLink = (function () {
   function build(offer, sub) {
     if (!offer) return "";
     var s = sanitizeSub(sub);
-    var param = meta().subIdParam || "s1";
+    var param = offer.subIdParam || meta().subIdParam || "s1";
 
     if (!isLive(offer)) {
       return (meta().siteOrigin || "") + "/go.html?o=" + encodeURIComponent(offer.id) +

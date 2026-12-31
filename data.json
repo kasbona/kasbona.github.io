@@ -698,6 +698,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -729,6 +730,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -758,6 +760,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA"
@@ -786,6 +789,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -815,6 +819,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "SA"
       ],
@@ -842,6 +847,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -872,6 +878,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -904,6 +911,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE",
         "SA",
@@ -936,6 +944,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "SA"
       ],
@@ -963,6 +972,7 @@
       "payout": null,
       "currency": "USD",
       "network": "Admitad",
+      "subIdParam": "subid",
       "countries": [
         "AE"
       ],
