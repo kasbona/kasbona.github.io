@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="240" height="240" role="img" aria-label="Kasbona">
+  <mask id="km" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="3.0" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></mask><circle cx="12" cy="12" r="11" fill="currentColor" mask="url(#km)"/>
+</svg>

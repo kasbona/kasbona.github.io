@@ -158,8 +158,6 @@
       var key = el.getAttribute("data-i18n-placeholder");
       if (I18N[state.lang][key]) el.setAttribute("placeholder", I18N[state.lang][key]);
     });
-    var mark = document.querySelector(".brand-mark");
-    if (mark) mark.textContent = state.lang === "ar" ? "ك" : "K";
     var lbl = document.getElementById("langLabel");
     if (lbl) lbl.textContent = state.lang === "ar" ? "EN" : "ع";
     var genSubInput = document.getElementById("genSub");

@@ -71,13 +71,10 @@ body::before{
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand-mark{
-  display:grid;place-items:center;
-  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
-  background:linear-gradient(140deg,var(--acc),var(--acc2));
-  color:#0a0f1c;font-weight:900;font-size:1.1rem;
-  box-shadow:0 8px 18px -8px rgba(124,92,255,.9);
+  display:block;width:38px;height:38px;flex:0 0 auto;
+  filter:drop-shadow(0 6px 14px rgba(242,193,78,.28));
 }
-.brand-mark.small{width:28px;height:28px;border-radius:9px;font-size:.85rem}
+.brand-mark.small{width:26px;height:26px}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .brand-text strong{font-size:1.02rem;font-weight:800}
 .brand-text small{font-size:.7rem;color:var(--muted)}
