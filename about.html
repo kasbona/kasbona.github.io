@@ -3,22 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Kasbona | Affiliate Offers Panel for Gulf, US and EU Publishers</title>
-<meta name="description" content="What Kasbona is, who it is for, how offers and payouts work, and how the panel handles data. Built for affiliate publishers in the Gulf, the US and Europe.">
+<title>How Kasbona's CPA Offers and Smart Links Work</title>
+<meta name="description" content="How Kasbona works: where the CPA offers come from, how payouts and geo data are set, how smart links carry your sub-id, and answers to common questions.">
 <meta name="theme-color" content="#070b14">
 <link rel="canonical" href="https://kasbona.github.io/about.html">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://kasbona.github.io/about.html#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Kasbona?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kasbona is an affiliate panel that lists active CPA offers with the network's own payout, geo and device data, and builds tracking links that carry your sub-id."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the offers come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From the CPAGRIP network's active offer export. Payouts, average earnings per click and conversion rates are the network's figures, not ours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which countries are covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gulf markets (Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain and Oman) and Western markets including the US, UK, Canada, Australia, Germany, France and Spain. Each offer card shows the countries that offer accepts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are payouts paid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By the advertising network, after it approves the conversion. Kasbona does not hold or pay funds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a sub-id?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A short tag you add to a link, letters, numbers, dashes and underscores up to 24 characters, so the network's report shows which placement produced the click."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the panel free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Browsing offers and building links is free and needs no account."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <header class="topbar">
   <a class="brand" href="./">
-    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
+    <svg class="brand-mark" viewBox="0 0 24 24" role="img" aria-label="Kasbona logo"><title>Kasbona logo</title><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
     <span class="brand-text"><strong>Kasbona</strong><small>Affiliate panel</small></span>
   </a>
   <div class="topbar-actions"><a class="lang-btn" href="./">Panel</a></div>
@@ -27,26 +84,43 @@
 <main>
   <div class="page">
     <div class="page-card">
-      <h1>About Kasbona</h1>
-      <p>Kasbona is an affiliate panel: a single place to browse performance offers, build tracking links, and read the numbers behind them.</p>
+      <h1>How Kasbona works</h1>
+      <p>Kasbona is an affiliate panel: one place to browse active CPA offers, build tracking links, and read the numbers the advertising network reports for each offer.</p>
 
       <h2>Who it is for</h2>
       <p>Publishers and media buyers working English and Arabic traffic in the Gulf, the United States, the United Kingdom and Europe. The panel is mobile first because most of that traffic is mobile.</p>
 
-      <h2>How the offers work</h2>
-      <p>Offers come from CPA networks. Each card shows the vertical, the payout per approved conversion, the average earnings per click (EPC) and the conversion rate. Those figures are set by the network and the advertiser, not by us.</p>
+      <h2>Where the offers come from</h2>
+      <p>From the CPAGRIP network's active offer export: the offer name, its category, the payout per approved conversion, the average earnings per click, the conversion rate the network reports, and the countries the advertiser accepts. <a href="./#offers">Browse the current offers</a>.</p>
 
-      <h2>How links work</h2>
-      <p>Every link carries the offer id plus a sub-id you choose. The sub-id is how you tell which placement, story or ad produced a click, so you can put budget where it converts.</p>
+      <h2>How smart links work</h2>
+      <p>Every link points at the network's tracking URL for that offer, with a sub-id you choose appended. The sub-id is how you tell which placement, story or ad produced a click, so you can put budget where it converts. <a href="./#generator">Build a link in the panel</a>.</p>
 
-      <h2>Payouts</h2>
-      <p>Conversions are reviewed by the network. Approved conversions are paid at the offer payout in US dollars. Declined conversions pay nothing.</p>
-
-      <h2>Preview status</h2>
-      <p>This build is a preview while partner network accounts are being verified. The offers, payouts and statistics shown in the panel are placeholders and are labelled as such. They are not real earnings and nothing here is a promise of income.</p>
+      <h2>Payouts are indicative</h2>
+      <p>Every figure shown is the network's own and is indicative: payouts can change, campaigns can be paused, and a country can stop accepting traffic without notice. A conversion pays only after the network approves it, and nothing on this site is a promise of income.</p>
 
       <h2>Compliance</h2>
       <p>Kasbona earns a commission when a visitor converts on an offer listed here. Anyone promoting these offers is responsible for disclosing that relationship and for following the advertising rules of the country they target.</p>
+
+      <h2>Questions</h2>
+
+      <h3>What is Kasbona?</h3>
+      <p>An affiliate panel that lists active CPA offers with the network's own payout, geo and device data, and builds tracking links that carry your sub-id.</p>
+
+      <h3>Where do the offers come from?</h3>
+      <p>From the CPAGRIP network's active offer export. Payouts, average earnings per click and conversion rates are the network's figures, not ours.</p>
+
+      <h3>Which countries are covered?</h3>
+      <p>Gulf markets (Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain and Oman) and Western markets including the US, UK, Canada, Australia, Germany, France and Spain. Each offer card shows the countries that offer accepts.</p>
+
+      <h3>How are payouts paid?</h3>
+      <p>By the advertising network, after it approves the conversion. Kasbona does not hold or pay funds.</p>
+
+      <h3>What is a sub-id?</h3>
+      <p>A short tag you add to a link, letters, numbers, dashes and underscores up to 24 characters, so the network's report shows which placement produced the click.</p>
+
+      <h3>Is the panel free?</h3>
+      <p>Yes. Browsing offers and building links is free and needs no account.</p>
 
       <h2>Contact</h2>
       <p>Email <a href="mailto:mg695349@gmail.com">mg695349@gmail.com</a> for partnership, offer or privacy questions. The Kasbona partner profile on the CPA networks we work with is the other way to reach us.</p>
@@ -57,9 +131,9 @@
 </main>
 
 <footer class="site-foot">
-  <div class="foot-brand"><svg class="brand-mark small" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg><span>Kasbona</span></div>
+  <div class="foot-brand"><svg class="brand-mark small" viewBox="0 0 24 24" role="img" aria-label="Kasbona logo"><title>Kasbona logo</title><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg><span>Kasbona</span></div>
   <nav class="foot-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="./">Offers</a><a href="mailto:mg695349@gmail.com">mg695349@gmail.com</a></nav>
-  <p class="foot-note">Preview build. Offer listings and figures on this site are placeholders, not real earnings.</p>
+  <p class="foot-note">Payouts are per approved conversion and set by the network. Offers and geo availability can change without notice.</p>
 </footer>
 </body>
 </html>

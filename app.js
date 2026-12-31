@@ -8,28 +8,28 @@
   var I18N = {
     en: {
       lang: "en",
-      title: "Kasbona | CPA Offers, Smart Links & Affiliate Stats",
-      desc: "Kasbona is an affiliate panel for publishers in the Gulf, the US and Europe: curated CPA offers, smart links with sub-ids, and clear click, conversion and payout stats.",
+      title: "CPA Offers & Smart Links for Gulf, US & Europe | Kasbona",
+      desc: "Browse live CPA offers for Gulf, US and European traffic: network payouts, geo and device data, and smart links with your own sub-id. Free, no account.",
       brand: "Kasbona",
       brandSub: "Affiliate panel",
-      demoPill: "Preview build",
       heroEyebrow: "Affiliate panel",
-      heroTitle: "High-paying offers, smart links, and stats that make sense",
-      heroLede: "Kasbona puts curated CPA offers, one-click smart links and a clean stats dashboard in one fast panel built for mobile. Pick an offer, tag your traffic, and see exactly what converts.",
+      heroTitle: "CPA offers and smart links for Gulf, US and Europe",
+      heroLede: "Kasbona lists active CPA offers with the network's own payout, geo and conversion data, and builds smart links that carry your sub-id. Pick an offer, tag your traffic, and send it straight to the network.",
       ctaOffers: "Browse offers",
       ctaLink: "Build a link",
-      todayLabel: "Today's activity",
-      demoTag: "Sample data",
-      miniClicks: "Clicks",
-      miniConversions: "Conversions",
-      miniEarn: "Payout",
-      statsTitle: "Performance",
-      stat_balance: "Balance",
-      stat_conversions: "Conversions",
-      stat_clicks: "Clicks",
-      stat_cr: "Conversion rate",
-      offersTitle: "Featured offers",
-      offersSub: "Sample listings while partner accounts are being verified. Filter by vertical to find what fits your traffic.",
+      ctaHow: "How it works",
+      feedLabel: "Live offer feed",
+      miniOffers: "Live offers",
+      miniGulf: "Gulf offers",
+      miniWest: "Western offers",
+      miniTop: "Top payout",
+      statsTitle: "At a glance",
+      stat_offers: "Live offers",
+      stat_toppayout: "Top payout",
+      stat_countries: "Countries covered",
+      stat_categories: "Categories",
+      offersTitle: "Live offers",
+      offersSub: "Active CPAGRIP campaigns for Gulf and Western traffic. Payouts are per approved conversion, set by the network, and can change without notice.",
       genTitle: "Smart link generator",
       genSub: "Choose an offer, add a sub-id so you can see which placement converted, and copy your tracking link.",
       genOfferLabel: "Offer",
@@ -41,17 +41,18 @@
       genNote: "Preview link. It opens the offer page on this domain until the network feed is connected.",
       genNoteLive: "Live tracking link. It goes straight to the network with your sub-id attached.",
       genEmpty: "Choose an offer first",
-      chartTitle: "Clicks, last 7 days",
-      ringTitle: "Conversion rate",
-      actTitle: "Recent conversions",
-      thTime: "Time",
+      marketChartTitle: "Top payout by market",
+      coverageTitle: "Where the offers are",
+      coverageGulf: "Gulf",
+      coverageWest: "Western",
+      coverageOther: "Other",
+      topTableTitle: "Top offers by payout",
       thOffer: "Offer",
+      thCat: "Category",
       thCountry: "Geo",
-      thStatus: "Status",
       thPayout: "Payout",
-      st_ok: "Approved",
-      st_pend: "Pending",
-      st_no: "Declined",
+      thLink: "Link",
+      linkOpen: "Get link",
       makeLink: "Get link",
       openOffer: "Details",
       footBrand: "Kasbona",
@@ -59,35 +60,35 @@
       footPrivacy: "Privacy",
       footTerms: "Terms",
       footOffers: "Offers",
-      footNote: "Preview build. Offer listings and figures on this page are placeholders, not real earnings.",
+      footNote: "Payouts are per approved conversion and set by the network. Offers and geo availability can change without notice.",
       payoutLbl: "Payout",
       epcLbl: "EPC",
       crLbl: "CR"
     },
     ar: {
       lang: "ar",
-      title: "كسبونة | عروض CPA وروابط ذكية وإحصائيات",
-      desc: "كسبونة لوحة تسويق بالعمولة: عروض CPA مختارة، روابط ذكية بأسماء فرعية، وإحصائيات نقرات وتحويلات وعمولات.",
+      title: "كسبونة | عروض CPA وروابط ذكية للخليج وأوروبا وأمريكا",
+      desc: "عروض CPA مباشرة لحركة الخليج وأوروبا وأمريكا: عمولات الشبكة وبيانات الدولة والجهاز، وروابط ذكية بالاسم الفرعي بتاعك.",
       brand: "كسبونة",
       brandSub: "لوحة العمولة",
-      demoPill: "نسخة تجريبية",
       heroEyebrow: "لوحة الناشرين",
-      heroTitle: "عروض عالية، روابط ذكية، وأرقام واضحة",
-      heroLede: "كسبونة تجمع عروض CPA مختارة ومولّد روابط ذكي ولوحة إحصائيات نظيفة في صفحة واحدة سريعة تعمل على الموبايل. اختر العرض، ضع اسمًا فرعيًا لحركتك، وشاهد ما يتحول.",
+      heroTitle: "عروض CPA وروابط ذكية للخليج وأوروبا وأمريكا",
+      heroLede: "كسبونة بتعرض عروض CPA النشطة ببيانات الشبكة من عمولة ودولة وتحويل، وتبني روابط ذكية بتحمل الاسم الفرعي بتاعك. اختر العرض، ضع اسمًا فرعيًا لحركتك، وابعتها للشبكة مباشرة.",
       ctaOffers: "تصفح العروض",
       ctaLink: "أنشئ رابطًا",
-      todayLabel: "نشاط اليوم",
-      demoTag: "بيانات تجريبية",
-      miniClicks: "نقرات",
-      miniConversions: "تحويلات",
-      miniEarn: "العمولة",
-      statsTitle: "الأداء",
-      stat_balance: "الرصيد",
-      stat_conversions: "التحويلات",
-      stat_clicks: "النقرات",
-      stat_cr: "نسبة التحويل",
-      offersTitle: "عروض مختارة",
-      offersSub: "عروض تجريبية حتى يتم تفعيل حسابات الشبكة. اختر المجال المناسب لحركتك.",
+      ctaHow: "إزاي بيشتغل",
+      feedLabel: "عروض مباشرة",
+      miniOffers: "عروض متاحة",
+      miniGulf: "عروض خليجية",
+      miniWest: "عروض غربية",
+      miniTop: "أعلى عمولة",
+      statsTitle: "نظرة سريعة",
+      stat_offers: "عروض متاحة",
+      stat_toppayout: "أعلى عمولة",
+      stat_countries: "دول مغطاة",
+      stat_categories: "أنواع",
+      offersTitle: "عروض مباشرة",
+      offersSub: "عروض نشطة من CPAGRIP لحركة الخليج وأوروبا وأمريكا. العمولة تُحسب لكل تحويل مقبول وتحددها الشبكة وقابلة للتغيير.",
       genTitle: "مولّد الروابط الذكي",
       genSub: "اختر عرضًا، أضف اسمًا فرعيًا لتعرف مصدر التحويل، ثم انسخ رابط التتبع.",
       genOfferLabel: "العرض",
@@ -99,17 +100,18 @@
       genNote: "رابط تجريبي: يفتح صفحة العرض على هذا الدومين حتى يتم ربط الشبكة.",
       genNoteLive: "رابط تتبع حقيقي: يفتح العرض عند الشبكة ومعاه الاسم الفرعي بتاعك.",
       genEmpty: "اختر عرضًا أولًا",
-      chartTitle: "النقرات، آخر 7 أيام",
-      ringTitle: "نسبة التحويل",
-      actTitle: "أحدث التحويلات",
-      thTime: "الوقت",
+      marketChartTitle: "أعلى عمولة حسب السوق",
+      coverageTitle: "توزيع العروض",
+      coverageGulf: "الخليج",
+      coverageWest: "أوروبا وأمريكا",
+      coverageOther: "غيرها",
+      topTableTitle: "أعلى العروض عمولة",
       thOffer: "العرض",
+      thCat: "النوع",
       thCountry: "الدولة",
-      thStatus: "الحالة",
       thPayout: "العمولة",
-      st_ok: "مقبول",
-      st_pend: "معلق",
-      st_no: "مرفوض",
+      thLink: "الرابط",
+      linkOpen: "احصل على الرابط",
       makeLink: "احصل على الرابط",
       openOffer: "التفاصيل",
       footBrand: "كسبونة",
@@ -117,7 +119,7 @@
       footPrivacy: "الخصوصية",
       footTerms: "الشروط",
       footOffers: "العروض",
-      footNote: "نسخة تجريبية. العروض والأرقام في هذه الصفحة نماذج وليست أرباحًا حقيقية.",
+      footNote: "العمولة تُحسب لكل تحويل مقبول وتحددها الشبكة. العروض والتغطية الجغرافية قابلة للتغيير.",
       payoutLbl: "العمولة",
       epcLbl: "EPC",
       crLbl: "التحويل"
@@ -160,6 +162,25 @@
   }
   function offerCat(offer) {
     return copyOf(offer).cat || (offer && offer.category) || "";
+
+  /* Network text lands in HTML, so escape it on the way in. */
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var GULF = { SA: 1, AE: 1, KW: 1, QA: 1, BH: 1, OM: 1 };
+  var WEST = { US: 1, GB: 1, DE: 1, FR: 1, CA: 1, AU: 1, NL: 1, IT: 1, ES: 1 };
+  function feed() { return DATA.offers || []; }
+  function countryOf(o) { return (o.countries && o.countries[0]) || ""; }
+  function currency() { return (DATA.meta && DATA.meta.currency) || "USD"; }
+  function topPayout() {
+    return feed().reduce(function (m, o) { return Math.max(m, Number(o.payout) || 0); }, 0);
+  }
+  function catLabel(id) {
+    var c = (DATA.categories || []).filter(function (x) { return x.id === id; })[0];
+    return c ? pick(c) : (id || "");
+  }
   }
 
   /* ---------- static text ---------- */
@@ -186,24 +207,37 @@
   }
 
   /* ---------- stats ---------- */
+  function renderMini() {
+    var gulf = feed().filter(function (o) { return GULF[countryOf(o)]; }).length;
+    var west = feed().filter(function (o) { return WEST[countryOf(o)]; }).length;
+    function set(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+    set("miniOffers", feed().length);
+    set("miniGulf", gulf);
+    set("miniWest", west);
+    set("miniTop", money(topPayout(), 2, currency()));
+  }
+
   function renderStats() {
     var grid = document.getElementById("statGrid");
     if (!grid) return;
+    var countries = {};
+    feed().forEach(function (o) { (o.countries || []).forEach(function (c) { countries[c] = 1; }); });
+    var cats = {};
+    feed().forEach(function (o) { if (o.category) cats[o.category] = 1; });
+    var rows = [
+      { label: t("stat_offers"), value: feed().length, decimals: 0, prefix: "" },
+      { label: t("stat_toppayout"), value: topPayout(), decimals: 2, prefix: money(0, 2, currency()).replace(/[0-9.,]/g, "") },
+      { label: t("stat_countries"), value: Object.keys(countries).length, decimals: 0, prefix: "" },
+      { label: t("stat_categories"), value: Object.keys(cats).length, decimals: 0, prefix: "" }
+    ];
     grid.innerHTML = "";
-    DATA.stats.forEach(function (s, i) {
+    rows.forEach(function (r, i) {
       var card = document.createElement("div");
       card.className = "stat-card";
-      var label = t("stat_" + s.id);
-      var prefix = s.prefix || "";
-      var suffix = s.suffix || "";
       card.innerHTML =
-        '<span class="stat-label">' + label + "</span>" +
-        '<div class="stat-value" data-count="' + s.value + '" data-decimals="' + (s.decimals || 0) + '"' +
-        ' data-prefix="' + prefix + '" data-suffix="' + suffix + '">' +
-        prefix + fmt(0, s.decimals) + suffix + "</div>" +
-        '<div class="stat-delta' + (s.down ? " down" : "") + '">' +
-        '<span aria-hidden="true">' + (s.down ? "▼" : "▲") + '</span>' +
-        '<span dir="ltr">' + s.delta + "</span></div>";
+        '<span class="stat-label">' + esc(r.label) + "</span>" +
+        '<div class="stat-value" data-count="' + r.value + '" data-decimals="' + r.decimals + '" data-prefix="' + esc(r.prefix) + '">' +
+        esc(r.prefix) + fmt(0, r.decimals) + "</div>";
       grid.appendChild(card);
       setTimeout(function () { animateCount(card.querySelector("[data-count]")); }, reduceMotion ? 0 : 120 * i);
     });
@@ -280,8 +314,8 @@
         '<div class="offer-top">' +
           '<span class="offer-icon" aria-hidden="true">' + o.icon + "</span>" +
           '<div style="min-width:0">' +
-            '<div class="offer-name">' + offerName(o) + "</div>" +
-            '<div class="offer-cat">' + offerCat(o) + "</div>" +
+            '<div class="offer-name">' + esc(offerName(o)) + "</div>" +
+            '<div class="offer-cat">' + esc(offerCat(o)) + "</div>" +
           "</div>" + badge +
         "</div>" +
         '<div class="offer-nums">' +
@@ -396,73 +430,75 @@
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
   }
 
-  /* ---------- chart ---------- */
+  /* ---------- top payout by market ---------- */
   function renderBars() {
     var wrap = document.getElementById("bars");
     if (!wrap) return;
-    var max = Math.max.apply(null, DATA.chart.map(function (d) { return d.clicks; }));
+    var by = {};
+    feed().forEach(function (o) {
+      var c = countryOf(o) || "??";
+      by[c] = Math.max(by[c] || 0, Number(o.payout) || 0);
+    });
+    var list = Object.keys(by).map(function (c) { return { cc: c, pay: by[c] }; })
+      .sort(function (a, b) { return b.pay - a.pay; }).slice(0, 8);
+    var max = list.length ? list[0].pay : 1;
     wrap.innerHTML = "";
-    DATA.chart.forEach(function (d) {
+    list.forEach(function (d) {
       var col = document.createElement("div");
       col.className = "bar-col";
-      var h = Math.round((d.clicks / max) * 100);
+      var h = Math.max(8, Math.round((d.pay / max) * 100));
       col.innerHTML =
-        '<span class="bar-val">' + fmt(d.clicks, 0) + "</span>" +
+        '<span class="bar-val">' + esc(money(d.pay, 2, currency())) + "</span>" +
         '<div class="bar" style="height:' + h + '%"></div>' +
-        '<span class="bar-lbl">' + pick(d) + "</span>";
+        '<span class="bar-lbl">' + esc(d.cc) + "</span>";
       wrap.appendChild(col);
     });
   }
 
-  function renderRing() {
-    var crStat = DATA.stats.filter(function (s) { return s.id === "cr"; })[0];
-    var pct = crStat ? crStat.value : 0;
-    var ring = document.getElementById("ringFg");
-    var val = document.getElementById("ringVal");
-    if (val) val.textContent = fmt(pct, 1) + "%";
-    if (!ring) return;
-    var circ = 2 * Math.PI * 50;
-    ring.style.strokeDasharray = circ;
-    var target = circ * (1 - pct / 100);
-    if (reduceMotion) { ring.style.strokeDashoffset = target; return; }
-    ring.style.strokeDashoffset = circ;
-    setTimeout(function () { ring.style.strokeDashoffset = target; }, 220);
-  }
-
-  function renderTopOffers() {
-    var ul = document.getElementById("topOffers");
+  /* ---------- where the offers are ---------- */
+  function renderCoverage() {
+    var ul = document.getElementById("coverageList");
     if (!ul) return;
-    var top = DATA.offers.filter(function (o) { return o.epc; })
-      .sort(function (a, b) { return (b.epc || 0) - (a.epc || 0); }).slice(0, 3);
-    var max = top.length ? top[0].epc : 1;
+    var gulf = 0, west = 0, other = 0;
+    feed().forEach(function (o) {
+      var c = countryOf(o);
+      if (GULF[c]) gulf++; else if (WEST[c]) west++; else other++;
+    });
+    var rows = [
+      { label: t("coverageGulf"), n: gulf },
+      { label: t("coverageWest"), n: west },
+      { label: t("coverageOther"), n: other }
+    ];
+    var max = Math.max(gulf, west, other, 1);
     ul.innerHTML = "";
-    top.forEach(function (o) {
+    rows.forEach(function (r) {
       var li = document.createElement("li");
       li.innerHTML =
-        '<div class="top-line"><span>' + offerName(o) + "</span><b>" + money(o.epc, 3, o.currency) + "</b></div>" +
-        '<div class="top-track"><div class="top-fill" data-w="' + Math.round((o.epc / max) * 100) + '"></div></div>';
+        '<div class="top-line"><span>' + esc(r.label) + "</span><b>" + r.n + "</b></div>" +
+        '<div class="top-track"><div class="top-fill" data-w="' + Math.round((r.n / max) * 100) + '"></div></div>';
       ul.appendChild(li);
     });
     setTimeout(function () {
-      ul.querySelectorAll(".top-fill").forEach(function (f) {
-        f.style.width = f.getAttribute("data-w") + "%";
-      });
+      ul.querySelectorAll(".top-fill").forEach(function (f) { f.style.width = f.getAttribute("data-w") + "%"; });
     }, reduceMotion ? 0 : 300);
   }
 
-  /* ---------- activity ---------- */
-  function renderActivity() {
-    var body = document.getElementById("actBody");
+  /* ---------- top offers by payout ---------- */
+  function renderTopTable() {
+    var body = document.getElementById("topBody");
     if (!body) return;
+    var top = feed().slice().sort(function (a, b) {
+      return (Number(b.payout) || 0) - (Number(a.payout) || 0);
+    }).slice(0, 10);
     body.innerHTML = "";
-    DATA.activity.forEach(function (r) {
+    top.forEach(function (o) {
       var tr = document.createElement("tr");
       tr.innerHTML =
-        "<td>" + r.time + "</td>" +
-        "<td>" + r.offer + "</td>" +
-        "<td>" + r.country + "</td>" +
-        '<td><span class="st ' + r.status + '">' + t("st_" + r.status) + "</span></td>" +
-        '<td class="pay-cell' + (r.payout ? "" : " zero") + '">' + (r.payout ? money(r.payout, 2, r.currency) : "-") + "</td>";
+        "<td>" + esc(offerName(o)) + "</td>" +
+        "<td>" + esc(catLabel(o.category)) + "</td>" +
+        "<td>" + esc(countryOf(o)) + "</td>" +
+        '<td class="pay-cell">' + esc(money(o.payout, 2, o.currency)) + "</td>" +
+        '<td><a class="offer-link" href="go.html?o=' + encodeURIComponent(o.id) + '">' + esc(t("linkOpen")) + "</a></td>";
       body.appendChild(tr);
     });
   }
@@ -498,14 +534,14 @@
   /* ---------- boot ---------- */
   function renderAll() {
     applyStatic();
+    renderMini();
     renderStats();
     renderChips();
     renderOffers();
     fillOfferSelect();
     renderBars();
-    renderRing();
-    renderTopOffers();
-    renderActivity();
+    renderCoverage();
+    renderTopTable();
   }
 
   document.addEventListener("DOMContentLoaded", function () {

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kasbona | CPA Offers, Smart Links &amp; Affiliate Stats</title>
-<meta name="description" content="Kasbona is an affiliate panel for publishers in the Gulf, the US and Europe: curated CPA offers, smart links with sub-ids, and clear click, conversion and payout stats on a fast mobile dashboard.">
+<title>CPA Offers &amp; Smart Links for Gulf, US &amp; Europe | Kasbona</title>
+<meta name="description" content="Browse live CPA offers for Gulf, US and European traffic: network payouts, geo and device data, and smart links with your own sub-id. Free, no account.">
 <meta name="theme-color" content="#070b14">
 <link rel="canonical" href="https://kasbona.github.io/">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -13,13 +13,13 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kasbona">
-<meta property="og:title" content="Kasbona | CPA Offers, Smart Links &amp; Affiliate Stats">
-<meta property="og:description" content="Curated CPA offers, smart links with sub-ids, and a clean stats dashboard for publishers in the Gulf, US and Europe.">
+<meta property="og:title" content="CPA Offers &amp; Smart Links for Gulf, US &amp; Europe | Kasbona">
+<meta property="og:description" content="Browse live CPA offers for Gulf, US and European traffic: network payouts, geo and device data, and smart links with your own sub-id. Free, no account.">
 <meta property="og:url" content="https://kasbona.github.io/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Kasbona | CPA Offers, Smart Links &amp; Affiliate Stats">
-<meta name="twitter:description" content="Curated CPA offers, smart links and a clean stats dashboard for affiliate publishers.">
-<link rel="stylesheet" href="styles.css?v=8">
+<meta name="twitter:title" content="CPA Offers &amp; Smart Links for Gulf, US &amp; Europe | Kasbona">
+<meta name="twitter:description" content="Browse live CPA offers for Gulf, US and European traffic: network payouts, geo and device data, and smart links with your own sub-id. Free, no account.">
+<link rel="stylesheet" href="styles.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,8 +29,15 @@
       "@id": "https://kasbona.github.io/#website",
       "url": "https://kasbona.github.io/",
       "name": "Kasbona",
-      "description": "Affiliate panel for CPA offers, smart links and performance stats.",
-      "inLanguage": ["en", "ar"]
+      "alternateName": "Kasbona CPA panel",
+      "description": "Live CPA offers and smart links for Gulf, US and European traffic.",
+      "inLanguage": [
+        "en",
+        "ar"
+      ],
+      "publisher": {
+        "@id": "https://kasbona.github.io/#org"
+      }
     },
     {
       "@type": "Organization",
@@ -38,8 +45,13 @@
       "name": "Kasbona",
       "url": "https://kasbona.github.io/",
       "email": "mg695349@gmail.com",
-      "logo": "https://kasbona.github.io/favicon.svg",
-      "description": "Kasbona is an affiliate marketing panel for publishers in the Gulf, the United States and Europe."
+      "description": "Kasbona lists active CPA offers and builds tracking links for affiliate publishers working Gulf, US and European traffic.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kasbona.github.io/icon-512.png",
+        "width": 512,
+        "height": 512
+      }
     }
   ]
 }
@@ -50,14 +62,13 @@
 
 <header class="topbar">
   <a class="brand" href="./">
-    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
+    <svg class="brand-mark" viewBox="0 0 24 24" role="img" aria-label="Kasbona logo"><title>Kasbona logo</title><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
     <span class="brand-text">
       <strong data-i18n="brand">Kasbona</strong>
       <small data-i18n="brandSub">Affiliate panel</small>
     </span>
   </a>
   <div class="topbar-actions">
-    <span class="pill pill-demo" data-i18n="demoPill">Preview build</span>
     <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">
       <span id="langLabel">ع</span>
     </button>
@@ -68,54 +79,41 @@
   <section class="hero reveal">
     <div class="hero-copy">
       <p class="eyebrow" data-i18n="heroEyebrow">Affiliate panel</p>
-      <h1 data-i18n="heroTitle">High-paying offers, smart links, and stats that make sense</h1>
-      <p class="lede" data-i18n="heroLede">Kasbona puts curated CPA offers, one-click smart links and a clean stats dashboard in one fast panel built for mobile. Pick an offer, tag your traffic, and see exactly what converts.</p>
+      <h1 data-i18n="heroTitle">CPA offers and smart links for Gulf, US and Europe</h1>
+      <p class="lede" data-i18n="heroLede">Kasbona lists active CPA offers with the network's own payout, geo and conversion data, and builds smart links that carry your sub-id. Pick an offer, tag your traffic, and send it straight to the network.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#offers" data-i18n="ctaOffers">Browse offers</a>
         <a class="btn btn-ghost" href="#generator" data-i18n="ctaLink">Build a link</a>
+        <a class="btn btn-ghost" href="about.html" data-i18n="ctaHow">How it works</a>
       </div>
     </div>
 
     <div class="hero-card">
       <div class="hero-card-head">
         <span class="dot-live" aria-hidden="true"></span>
-        <span data-i18n="todayLabel">Today's activity</span>
-        <span class="mini-tag" data-i18n="demoTag">Sample data</span>
-      </div>
-      <div class="spark-wrap">
-        <svg class="spark" viewBox="0 0 240 70" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#7c5cff" stop-opacity=".45"/>
-              <stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path class="spark-area" d="M0,58 L30,50 L60,53 L90,38 L120,42 L150,26 L180,30 L210,16 L240,10 L240,70 L0,70 Z" fill="url(#sparkFill)"/>
-          <path class="spark-line" d="M0,58 L30,50 L60,53 L90,38 L120,42 L150,26 L180,30 L210,16 L240,10" fill="none" stroke="#8b7bff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <span data-i18n="feedLabel">Live offer feed</span>
       </div>
       <div class="mini-rows">
-        <div class="mini-row"><span data-i18n="miniClicks">Clicks</span><b id="miniClicks">318</b></div>
-        <div class="mini-row"><span data-i18n="miniConversions">Conversions</span><b id="miniConv">41</b></div>
-        <div class="mini-row"><span data-i18n="miniEarn">Payout</span><b id="miniEarn">$9.84</b></div>
+        <div class="mini-row"><span data-i18n="miniOffers">Live offers</span><b id="miniOffers">0</b></div>
+        <div class="mini-row"><span data-i18n="miniGulf">Gulf offers</span><b id="miniGulf">0</b></div>
+        <div class="mini-row"><span data-i18n="miniWest">Western offers</span><b id="miniWest">0</b></div>
+        <div class="mini-row"><span data-i18n="miniTop">Top payout</span><b id="miniTop">-</b></div>
       </div>
     </div>
   </section>
 
   <section class="stats reveal" id="stats">
     <div class="section-head">
-      <h2 data-i18n="statsTitle">Performance</h2>
-      <span class="tag" data-i18n="demoTag">Sample data</span>
+      <h2 data-i18n="statsTitle">At a glance</h2>
     </div>
     <div class="stat-grid" id="statGrid"></div>
   </section>
 
   <section class="offers reveal" id="offers">
     <div class="section-head">
-      <h2 data-i18n="offersTitle">Featured offers</h2>
-      <span class="tag" data-i18n="demoTag">Sample data</span>
+      <h2 data-i18n="offersTitle">Live offers</h2>
     </div>
-    <p class="section-sub" data-i18n="offersSub">Sample listings while partner accounts are being verified. Filter by vertical to find what fits your traffic.</p>
+    <p class="section-sub" data-i18n="offersSub">Active CPAGRIP campaigns for Gulf and Western traffic. Payouts are per approved conversion, set by the network, and can change without notice.</p>
     <div class="chips" id="chips" role="tablist" aria-label="Offer filters"></div>
     <div class="offer-grid" id="offerGrid"></div>
   </section>
@@ -150,41 +148,32 @@
   <section class="charts reveal">
     <div class="chart-card">
       <div class="section-head">
-        <h2 data-i18n="chartTitle">Clicks, last 7 days</h2>
-        <span class="tag" data-i18n="demoTag">Sample data</span>
+        <h2 data-i18n="marketChartTitle">Top payout by market</h2>
       </div>
       <div class="bars" id="bars"></div>
     </div>
     <div class="ring-card">
-      <div class="section-head"><h2 data-i18n="ringTitle">Conversion rate</h2></div>
-      <div class="ring-wrap">
-        <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
-          <circle cx="60" cy="60" r="50" class="ring-bg"/>
-          <circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg"/>
-        </svg>
-        <div class="ring-val" id="ringVal">12.4%</div>
-      </div>
-      <ul class="top-list" id="topOffers"></ul>
+      <div class="section-head"><h2 data-i18n="coverageTitle">Where the offers are</h2></div>
+      <ul class="top-list" id="coverageList"></ul>
     </div>
   </section>
 
   <section class="activity reveal">
     <div class="section-head">
-      <h2 data-i18n="actTitle">Recent conversions</h2>
-      <span class="tag" data-i18n="demoTag">Sample data</span>
+      <h2 data-i18n="topTableTitle">Top offers by payout</h2>
     </div>
     <div class="table-wrap">
       <table class="act-table">
         <thead>
           <tr>
-            <th data-i18n="thTime">Time</th>
             <th data-i18n="thOffer">Offer</th>
+            <th data-i18n="thCat">Category</th>
             <th data-i18n="thCountry">Geo</th>
-            <th data-i18n="thStatus">Status</th>
             <th data-i18n="thPayout">Payout</th>
+            <th data-i18n="thLink">Link</th>
           </tr>
         </thead>
-        <tbody id="actBody"></tbody>
+        <tbody id="topBody"></tbody>
       </table>
     </div>
   </section>
@@ -192,7 +181,7 @@
 
 <footer class="site-foot">
   <div class="foot-brand">
-    <svg class="brand-mark small" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
+    <svg class="brand-mark small" viewBox="0 0 24 24" role="img" aria-label="Kasbona logo"><title>Kasbona logo</title><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
     <span data-i18n="footBrand">Kasbona</span>
   </div>
   <nav class="foot-links">
@@ -202,12 +191,12 @@
     <a href="#offers" data-i18n="footOffers">Offers</a>
     <a href="mailto:mg695349@gmail.com">mg695349@gmail.com</a>
   </nav>
-  <p class="foot-note" data-i18n="footNote">Preview build. Offer listings and figures on this page are placeholders, not real earnings.</p>
+  <p class="foot-note" data-i18n="footNote">Payouts are per approved conversion and set by the network. Offers and geo availability can change without notice.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

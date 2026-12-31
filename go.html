@@ -4,25 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offer | Kasbona</title>
-<meta name="description" content="Kasbona offer page. Preview build.">
+<meta name="description" content="Kasbona offer page.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#070b14">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <header class="topbar">
   <a class="brand" href="./">
-    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
+    <svg class="brand-mark" viewBox="0 0 24 24" role="img" aria-label="Kasbona logo"><title>Kasbona logo</title><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg>
     <span class="brand-text"><strong id="brandName">Kasbona</strong><small id="brandSub">Affiliate panel</small></span>
   </a>
   <div class="topbar-actions">
-    <span class="pill pill-demo" id="demoPill">Preview build</span>
     <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language"><span id="langLabel">ع</span></button>
   </div>
 </header>
@@ -49,14 +48,14 @@
 </main>
 
 <footer class="site-foot">
-  <div class="foot-brand"><svg class="brand-mark small" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg><span>Kasbona</span></div>
+  <div class="foot-brand"><svg class="brand-mark small" viewBox="0 0 24 24" role="img" aria-label="Kasbona logo"><title>Kasbona logo</title><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg><span>Kasbona</span></div>
   <nav class="foot-links"><a href="mailto:mg695349@gmail.com">mg695349@gmail.com</a><a href="./">Panel</a></nav>
-  <p class="foot-note" id="footNote">Preview build. Offer listings and figures on this site are placeholders, not real earnings.</p>
+  <p class="foot-note" id="footNote">Payouts are per approved conversion and set by the network. Offers and geo availability can change without notice.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=8"></script>
+<script src="data.js?v=9"></script>
 <script>
 (function () {
   "use strict";
@@ -86,8 +85,8 @@
         liveNote: "Taking you to the offer. If nothing happens, use the button below.",
         cont: "Continue to offer",
         payout: "Payout", epc: "EPC", cr: "CR", missing: "No offer with that id",
-        brand: "Kasbona", brandSub: "Affiliate panel", demoPill: "Preview build",
-        footNote: "Preview build. Offer listings and figures on this site are placeholders, not real earnings.",
+        brand: "Kasbona", brandSub: "Affiliate panel",
+        footNote: "Payouts are per approved conversion and set by the network. Offers and geo availability can change without notice.",
         sub: "Sub-id"
       },
       ar: {
@@ -96,8 +95,8 @@
         liveNote: "بنوديك على العرض. لو الصفحة ما فتحتش، استخدم الزر تحت.",
         cont: "افتح العرض",
         payout: "العمولة", epc: "EPC", cr: "التحويل", missing: "لا يوجد عرض بهذا الرقم",
-        brand: "كسبونة", brandSub: "لوحة العمولة", demoPill: "نسخة تجريبية",
-        footNote: "نسخة تجريبية. العروض والأرقام هنا نماذج وليست أرباحًا حقيقية.",
+        brand: "كسبونة", brandSub: "لوحة العمولة",
+        footNote: "العمولة تُحسب لكل تحويل مقبول وتحددها الشبكة. العروض والتغطية الجغرافية قابلة للتغيير.",
         sub: "اسم فرعي"
       }
     };
@@ -109,7 +108,6 @@
     document.getElementById("langLabel").textContent = lang === "ar" ? "EN" : "ع";
     document.getElementById("brandName").textContent = L.brand;
     document.getElementById("brandSub").textContent = L.brandSub;
-    document.getElementById("demoPill").textContent = L.demoPill;
     document.getElementById("footNote").textContent = L.footNote;
     document.getElementById("backBtn").textContent = L.back;
     document.getElementById("copyBtn").textContent = L.copy;
