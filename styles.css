@@ -356,6 +356,7 @@ html[dir="ltr"] .field select{background-position:calc(100% - 18px) 50%,calc(100
 .foot-links{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .foot-links a{transition:color .2s ease}
 .foot-links a:hover{color:var(--acc2)}
+.foot-links a[href^="mailto"]{font-size:.76rem;overflow-wrap:anywhere}
 .foot-note{max-width:46ch;font-size:.74rem;color:#7c8aa5}
 
 /* ---------- toast ---------- */

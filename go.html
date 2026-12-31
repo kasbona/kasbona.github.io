@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -50,24 +50,28 @@
 
 <footer class="site-foot">
   <div class="foot-brand"><svg class="brand-mark small" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F2C14E"/><g fill="none" stroke="#0B1120" stroke-width="3" stroke-linecap="square"><path d="M8.3 6.2V17.8"/><path d="M8.6 12.1L15.4 5.8"/><path d="M8.6 11.9L15.7 18.1"/></g></svg><span>Kasbona</span></div>
+  <nav class="foot-links"><a href="mailto:mg695349@gmail.com">mg695349@gmail.com</a><a href="./">Panel</a></nav>
   <p class="foot-note" id="footNote">Preview build. Offer listings and figures on this site are placeholders, not real earnings.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=6"></script>
+<script src="data.js?v=7"></script>
 <script>
 (function () {
   "use strict";
-  var DATA = window.KASBONA_DATA;
+  var DATA = window.KASBONA_DATA || { offers: [] };
+  var LINK = window.KasbonaLink;
   var params = new URLSearchParams(location.search);
   var id = params.get("o") || "";
-  var sub = params.get("s") || "";
+  var sub = LINK ? LINK.sanitizeSub(params.get("s") || "") : "";
   var lang = localStorage.getItem("kasbona.lang") === "ar" ? "ar" : "en";
   var T = {
     en: {
       title: "Offer | Kasbona", back: "Back to the panel", copy: "Copy link", copied: "Copied",
       note: "Preview link. This offer is not connected to a network yet, so this page only shows that the link works.",
+      liveNote: "Taking you to the offer. If nothing happens, use the button below.",
+      cont: "Continue to offer",
       payout: "Payout", epc: "EPC", cr: "CR", missing: "No offer with that id",
       brand: "Kasbona", brandSub: "Affiliate panel", demoPill: "Preview build",
       footNote: "Preview build. Offer listings and figures on this site are placeholders, not real earnings.",
@@ -76,6 +80,8 @@
     ar: {
       title: "عرض | كسبونة", back: "رجوع للوحة", copy: "نسخ الرابط", copied: "تم النسخ",
       note: "رابط تجريبي: هذا العرض غير مربوط بشبكة بعد، والصفحة توضح فقط أن الرابط يعمل.",
+      liveNote: "بنوديك على العرض. لو الصفحة ما فتحتش، استخدم الزر تحت.",
+      cont: "افتح العرض",
       payout: "العمولة", epc: "EPC", cr: "التحويل", missing: "لا يوجد عرض بهذا الرقم",
       brand: "كسبونة", brandSub: "لوحة العمولة", demoPill: "نسخة تجريبية",
       footNote: "نسخة تجريبية. العروض والأرقام هنا نماذج وليست أرباحًا حقيقية.",
@@ -88,6 +94,11 @@
     var p = Number(n).toFixed(d).split(".");
     p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return p.join(".");
+  }
+  var CURRENCY = { USD: "$", EUR: "\u20ac", GBP: "\u00a3" };
+  function money(value, d, code) {
+    var sym = CURRENCY[String(code || "USD").toUpperCase()] || (code ? code + " " : "$");
+    return sym + fmt(value, d);
   }
 
   document.documentElement.lang = lang;
@@ -105,19 +116,34 @@
   document.getElementById("lblEpc").textContent = L.epc;
   document.getElementById("lblCr").textContent = L.cr;
 
-  var offer = (DATA.offers || []).filter(function (o) { return o.id === id; })[0];
+  var offer = LINK ? LINK.offerById(id) : null;
+  var target = offer ? LINK.build(offer, sub) : "";
+  var live = !!(offer && LINK.isLive(offer) && target);
+
   if (!offer) {
     document.getElementById("offerName").textContent = L.missing;
     document.getElementById("offerCat").textContent = "404";
     document.getElementById("offerDesc").textContent = "";
   } else {
-    var tr = offer[lang] || offer.en;
-    document.getElementById("offerName").textContent = tr.name;
-    document.getElementById("offerCat").textContent = tr.cat + (sub ? " · " + L.sub + ": " + sub : "");
-    document.getElementById("offerDesc").textContent = tr.desc;
-    document.getElementById("offerPayout").textContent = "$" + fmt(offer.payout, 2);
-    document.getElementById("offerEpc").textContent = "$" + fmt(offer.epc, 3);
-    document.getElementById("offerCr").textContent = fmt(offer.cr, 1) + "%";
+    var copy = (offer.copy && (offer.copy[lang] || offer.copy.en)) || {};
+    document.getElementById("offerName").textContent = copy.name || offer.name;
+    document.getElementById("offerCat").textContent = (copy.cat || offer.category || "") + (sub ? " · " + L.sub + ": " + sub : "");
+    document.getElementById("offerDesc").textContent = copy.desc || "";
+    document.getElementById("offerPayout").textContent = money(offer.payout, 2, offer.currency);
+    document.getElementById("offerEpc").textContent = offer.epc ? money(offer.epc, 3, offer.currency) : "-";
+    document.getElementById("offerCr").textContent = offer.cr ? fmt(offer.cr, 1) + "%" : "-";
+  }
+
+  /* A real network URL means this page is a redirect endpoint: send the
+     visitor to the offer with the sub-id attached. Offers without a
+     tracking URL keep the preview behaviour. */
+  if (live) {
+    document.getElementById("demoNote").textContent = L.liveNote;
+    var btn = document.getElementById("backBtn");
+    btn.href = target;
+    btn.textContent = L.cont;
+    btn.rel = "nofollow noopener";
+    try { window.location.replace(target); } catch (e) { /* button stays as the fallback */ }
   }
 
   document.getElementById("langToggle").addEventListener("click", function () {
@@ -127,7 +153,7 @@
 
   document.getElementById("copyBtn").addEventListener("click", function () {
     var el = document.getElementById("toast");
-    var url = location.href;
+    var url = live ? target : location.href;
     function done() {
       el.textContent = L.copied;
       el.classList.add("show");

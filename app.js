@@ -39,6 +39,7 @@
       copy: "Copy",
       copied: "Copied",
       genNote: "Preview link. It opens the offer page on this domain until the network feed is connected.",
+      genNoteLive: "Live tracking link. It goes straight to the network with your sub-id attached.",
       genEmpty: "Choose an offer first",
       chartTitle: "Clicks, last 7 days",
       ringTitle: "Conversion rate",
@@ -96,6 +97,7 @@
       copy: "نسخ",
       copied: "تم النسخ",
       genNote: "رابط تجريبي: يفتح صفحة العرض على هذا الدومين حتى يتم ربط الشبكة.",
+      genNoteLive: "رابط تتبع حقيقي: يفتح العرض عند الشبكة ومعاه الاسم الفرعي بتاعك.",
       genEmpty: "اختر عرضًا أولًا",
       chartTitle: "النقرات، آخر 7 أيام",
       ringTitle: "نسبة التحويل",
@@ -139,6 +141,25 @@
     var parts = fixed.split(".");
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return parts.join(".");
+  }
+
+  /* Offers arrive in network shape (name, category, currency), with the
+     per-language card copy in offer.copy. These helpers keep the
+     rendering in one vocabulary whatever the feed sends. */
+  var CURRENCY = { USD: "$", EUR: "\u20ac", GBP: "\u00a3" };
+  function money(value, decimals, code) {
+    var sym = CURRENCY[String(code || "USD").toUpperCase()] || (code ? code + " " : "$");
+    return sym + fmt(value, typeof decimals === "number" ? decimals : 2);
+  }
+  function copyOf(offer) {
+    var c = (offer && offer.copy) || {};
+    return c[state.lang] || c.en || {};
+  }
+  function offerName(offer) {
+    return copyOf(offer).name || (offer && offer.name) || "";
+  }
+  function offerCat(offer) {
+    return copyOf(offer).cat || (offer && offer.category) || "";
   }
 
   /* ---------- static text ---------- */
@@ -212,7 +233,22 @@
     var wrap = document.getElementById("chips");
     if (!wrap) return;
     wrap.innerHTML = "";
-    DATA.categories.forEach(function (c) {
+
+    /* Filters follow the offers actually in the feed, so a new vertical
+       added in data.js shows up here without touching this file. */
+    var used = {};
+    (DATA.offers || []).forEach(function (o) { if (o.category) used[o.category] = true; });
+    var list = [];
+    var known = {};
+    (DATA.categories || []).forEach(function (c) {
+      known[c.id] = true;
+      if (c.id === "all" || used[c.id]) list.push(c);
+    });
+    Object.keys(used).forEach(function (id) {
+      if (!known[id]) list.push({ id: id, ar: id, en: id });
+    });
+
+    list.forEach(function (c) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip" + (state.filter === c.id ? " active" : "");
@@ -233,7 +269,7 @@
     if (!grid) return;
     grid.innerHTML = "";
     var list = DATA.offers.filter(function (o) {
-      return state.filter === "all" || o.cat === state.filter;
+      return state.filter === "all" || o.category === state.filter;
     });
     list.forEach(function (o, i) {
       var card = document.createElement("article");
@@ -244,13 +280,13 @@
         '<div class="offer-top">' +
           '<span class="offer-icon" aria-hidden="true">' + o.icon + "</span>" +
           '<div style="min-width:0">' +
-            '<div class="offer-name">' + pick(o).name + "</div>" +
-            '<div class="offer-cat">' + pick(o).cat + "</div>" +
+            '<div class="offer-name">' + offerName(o) + "</div>" +
+            '<div class="offer-cat">' + offerCat(o) + "</div>" +
           "</div>" + badge +
         "</div>" +
         '<div class="offer-nums">' +
-          '<div class="offer-num"><span>' + t("payoutLbl") + '</span><b class="pay">$' + fmt(o.payout, 2) + "</b></div>" +
-          '<div class="offer-num"><span>' + t("epcLbl") + "</span><b>$" + fmt(o.epc, 3) + "</b></div>" +
+          '<div class="offer-num"><span>' + t("payoutLbl") + '</span><b class="pay">' + money(o.payout, 2, o.currency) + "</b></div>" +
+          '<div class="offer-num"><span>' + t("epcLbl") + "</span><b>" + money(o.epc, 3, o.currency) + "</b></div>" +
           '<div class="offer-num"><span>' + t("crLbl") + "</span><b>" + fmt(o.cr, 1) + "%</b></div>" +
         "</div>" +
         '<div class="offer-foot">' +
@@ -285,20 +321,27 @@
     DATA.offers.forEach(function (o) {
       var opt = document.createElement("option");
       opt.value = o.id;
-      opt.textContent = pick(o).name + " · $" + fmt(o.payout, 2);
+      opt.textContent = offerName(o) + " · " + money(o.payout, 2, o.currency);
       sel.appendChild(opt);
     });
   }
 
+  /* One rule for the URL: KasbonaLink in data.js builds the network
+     tracking URL when the offer has one, and the local preview link
+     when it does not. */
   function buildLink(offerId) {
     var sel = document.getElementById("genOffer");
     var id = offerId || (sel && sel.value);
     if (!id) return;
+    var link = window.KasbonaLink;
+    var offer = link ? link.offerById(id) : null;
+    if (!offer) return;
     var subEl = document.getElementById("genSub");
-    var sub = subEl ? subEl.value.trim().replace(/[^A-Za-z0-9_-]/g, "") : "";
-    var url = "https://kasbona.github.io/go.html?o=" + encodeURIComponent(id) + (sub ? "&s=" + encodeURIComponent(sub) : "");
+    var url = link.build(offer, subEl ? subEl.value : "");
     var out = document.getElementById("genOut");
     var input = document.getElementById("genLink");
+    var note = document.getElementById("genNote");
+    if (note) note.textContent = t(link.isLive(offer) ? "genNoteLive" : "genNote");
     if (input) input.value = url;
     if (out) out.hidden = false;
   }
@@ -311,6 +354,15 @@
         buildLink();
       });
     }
+    /* Keep the sub-id to characters a network will accept, as it is typed. */
+    var subInput = document.getElementById("genSub");
+    if (subInput) {
+      subInput.addEventListener("input", function () {
+        var clean = subInput.value.replace(/[^A-Za-z0-9_-]+/g, "");
+        if (clean !== subInput.value) subInput.value = clean;
+      });
+    }
+
     var copy = document.getElementById("copyBtn");
     if (copy) {
       copy.addEventListener("click", function () {
@@ -380,13 +432,14 @@
   function renderTopOffers() {
     var ul = document.getElementById("topOffers");
     if (!ul) return;
-    var top = DATA.offers.slice().sort(function (a, b) { return b.epc - a.epc; }).slice(0, 3);
+    var top = DATA.offers.filter(function (o) { return o.epc; })
+      .sort(function (a, b) { return (b.epc || 0) - (a.epc || 0); }).slice(0, 3);
     var max = top.length ? top[0].epc : 1;
     ul.innerHTML = "";
     top.forEach(function (o) {
       var li = document.createElement("li");
       li.innerHTML =
-        '<div class="top-line"><span>' + pick(o).name + "</span><b>$" + fmt(o.epc, 3) + "</b></div>" +
+        '<div class="top-line"><span>' + offerName(o) + "</span><b>" + money(o.epc, 3, o.currency) + "</b></div>" +
         '<div class="top-track"><div class="top-fill" data-w="' + Math.round((o.epc / max) * 100) + '"></div></div>';
       ul.appendChild(li);
     });
@@ -409,7 +462,7 @@
         "<td>" + r.offer + "</td>" +
         "<td>" + r.country + "</td>" +
         '<td><span class="st ' + r.status + '">' + t("st_" + r.status) + "</span></td>" +
-        '<td class="pay-cell' + (r.payout ? "" : " zero") + '">' + (r.payout ? "$" + fmt(r.payout, 2) : "-") + "</td>";
+        '<td class="pay-cell' + (r.payout ? "" : " zero") + '">' + (r.payout ? money(r.payout, 2, r.currency) : "-") + "</td>";
       body.appendChild(tr);
     });
   }
