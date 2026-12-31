@@ -67,6 +67,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.23,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "SA"
       ],
@@ -92,6 +93,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.17,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "SA"
       ],
@@ -117,6 +119,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.17,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "AE"
       ],
@@ -142,6 +145,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.21,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "AE"
       ],
@@ -167,6 +171,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.17,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "SA"
       ],
@@ -192,6 +197,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 6.84,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "IT"
       ],
@@ -217,6 +223,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 3.16,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "DE"
       ],
@@ -242,6 +249,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.49,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "CA"
       ],
@@ -267,6 +275,7 @@ window.KASBONA_DATA = {
       "category": "mobile-install",
       "payout": 1.19,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "BE"
       ],
@@ -292,6 +301,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.47,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "AU"
       ],
@@ -317,6 +327,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.25,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "CH"
       ],
@@ -342,6 +353,7 @@ window.KASBONA_DATA = {
       "category": "mobile-install",
       "payout": 0.68,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "NO"
       ],
@@ -367,6 +379,7 @@ window.KASBONA_DATA = {
       "category": "mobile-install",
       "payout": 1.19,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "FR"
       ],
@@ -392,6 +405,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.43,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "AU"
       ],
@@ -417,6 +431,7 @@ window.KASBONA_DATA = {
       "category": "mobile-install",
       "payout": 1.19,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "SE"
       ],
@@ -442,6 +457,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 1.76,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "AU"
       ],
@@ -467,6 +483,7 @@ window.KASBONA_DATA = {
       "category": "mobile-install",
       "payout": 0.68,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "ES"
       ],
@@ -492,6 +509,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 2.39,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "CA"
       ],
@@ -517,6 +535,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.22,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "CH"
       ],
@@ -542,6 +561,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.43,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "AU"
       ],
@@ -567,6 +587,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.26,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "FR"
       ],
@@ -592,6 +613,7 @@ window.KASBONA_DATA = {
       "category": "mobile-install",
       "payout": 0.51,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "IT"
       ],
@@ -617,6 +639,7 @@ window.KASBONA_DATA = {
       "category": "pin-submit",
       "payout": 1.24,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "FR"
       ],
@@ -642,6 +665,7 @@ window.KASBONA_DATA = {
       "category": "pin-submit",
       "payout": 0.86,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "NL"
       ],
@@ -667,6 +691,7 @@ window.KASBONA_DATA = {
       "category": "email-zip",
       "payout": 0.21,
       "currency": "USD",
+      "network": "CPAGRIP",
       "countries": [
         "NL"
       ],
