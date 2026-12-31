@@ -173,7 +173,7 @@
   }
 
   /* Offers come from data.json when it is reachable, so a link always
-     reflects what the admin page last saved. */
+     reflects what the offers editor last saved. */
   if (window.KasbonaFeed) window.KasbonaFeed.load(2000).then(start, start);
   else start();
 })();

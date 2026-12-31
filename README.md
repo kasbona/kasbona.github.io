@@ -21,23 +21,20 @@ Static site, no build step. Open `index.html` or serve the folder as is.
 | `index.html` | The panel: stats, offers, link generator, charts, activity |
 | `about.html` | What Kasbona is, how offers and payouts work |
 | `go.html` | Redirect endpoint for a generated link |
-| `admin.html` | Private offers editor (token in the browser, commits data.json) |
-| `data.json` | Live offers file, written by the admin page |
+| `data.json` | Live offers file, written by the offers editor |
 | `styles.css` | Layout, RTL and LTR, motion |
 | `app.js` | Language toggle, offer rendering, counters, charts |
 | `data.js` | All data: offers, stats, chart, activity, plus the link helpers |
 | `404.html`, `privacy.html`, `terms.html` | Error, privacy and terms pages |
 | `sitemap.xml`, `robots.txt` | Indexing |
 
-## Admin page
+## Editing the offers
 
-`admin.html` is the private editor. It asks for a GitHub personal access token with **Contents: Read and write** on `kasbona/kasbona.github.io` only, keeps that token in the browser's localStorage, and commits `data.json` through the GitHub contents API. It is `noindex`, disallowed in `robots.txt`, and not linked from the public pages.
-
-Safety notes: the page can only ever write `data.json` in this one repo (owner, repo, path and branch are constants in the page), the token is only ever sent to `api.github.com` (enforced by the page's Content-Security-Policy), it is never written into the repo or the page source, and a "forget token" button clears it.
+The offers editor is not part of this site. It runs as a separate private property, unlinked from these pages, and commits `data.json` here through the GitHub contents API.
 
 ## Where the offers live
 
-`data.json` is the live copy: the admin page writes it and the panel reads it (`KasbonaFeed.load` in `data.js`). `data.js` keeps the same object as the fallback, so the site still renders if the request fails. A real feed can also be dropped in by replacing `offers` in `data.json` (and in `data.js`, to keep the fallback honest) and setting `meta.demo` to `false`. Nothing in `app.js`, `go.html` or the HTML needs to change.
+`data.json` is the live copy: the offers editor writes it and the panel reads it (`KasbonaFeed.load` in `data.js`). `data.js` keeps the same object as the fallback, so the site still renders if the request fails. A real feed can also be dropped in by replacing `offers` in `data.json` (and in `data.js`, to keep the fallback honest) and setting `meta.demo` to `false`. Nothing in `app.js`, `go.html` or the HTML needs to change.
 
 Each offer carries the fields a network export gives you:
 
