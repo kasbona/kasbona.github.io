@@ -1,0 +1,472 @@
+/* Kasbona panel — rendering, language toggle, motion. Plain JS, no dependencies. */
+(function () {
+  "use strict";
+
+  var DATA = window.KASBONA_DATA || { offers: [], stats: [], chart: [], activity: [], categories: [] };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var I18N = {
+    ar: {
+      lang: "ar",
+      title: "كسبونة — لوحة العروض واللينكات",
+      desc: "كسبونة: لوحة عروض للتسويق بالعمولة — عروض جاهزة، مولّد لينكات، وإحصائيات النقرات والأرباح.",
+      brand: "كسبونة",
+      brandSub: "لوحة العروض",
+      demoPill: "نسخة تجريبية",
+      heroEyebrow: "لوحة الشركاء",
+      heroTitle: "عروض جاهزة، لينك في ثانية، وأرقامك قدامك",
+      heroLede: "اختار عرض، اعمل لينك بالاسم اللي تحبه، وتابع النقرات والتحويلات من نفس المكان. كل حاجة على الموبايل تبقى في إيدك.",
+      ctaOffers: "اتفرج على العروض",
+      ctaLink: "اعمل لينك",
+      todayLabel: "نشاط النهاردة",
+      demoTag: "بيانات تجريبية",
+      miniClicks: "نقرات",
+      miniConversions: "تحويلات",
+      miniEarn: "أرباح",
+      statsTitle: "أرقامك",
+      stat_balance: "الرصيد",
+      stat_conversions: "التحويلات",
+      stat_clicks: "النقرات",
+      stat_cr: "نسبة التحويل",
+      offersTitle: "العروض",
+      offersSub: "عروض مكتوبة كمثال لحد ما نربط حساب الشبكة. اختار اللي يناسب جمهورك.",
+      genTitle: "مولّد اللينكات",
+      genSub: "اختار العرض، حدد اسم فرعي عشان تعرف مين جاب النقرة، واطلع اللينك.",
+      genOfferLabel: "العرض",
+      genSubLabel: "اسم فرعي (اختياري)",
+      genSubPh: "story1",
+      genBtn: "اطلع اللينك",
+      copy: "نسخ",
+      copied: "اتنسخ",
+      genNote: "لينك تجريبي: بيفتح صفحة العرض هنا لحد ما يتوصل بالشبكة.",
+      genEmpty: "اختار عرض الأول",
+      chartTitle: "آخر 7 أيام",
+      ringTitle: "نسبة التحويل",
+      actTitle: "آخر النشاط",
+      thTime: "الوقت",
+      thOffer: "العرض",
+      thCountry: "البلد",
+      thStatus: "الحالة",
+      thPayout: "العمولة",
+      st_ok: "مقبول",
+      st_pend: "معلّق",
+      st_no: "ملغي",
+      makeLink: "اعمل لينك",
+      openOffer: "شوف العرض",
+      footBrand: "كسبونة",
+      footPrivacy: "الخصوصية",
+      footTerms: "الشروط",
+      footOffers: "العروض",
+      footNote: "نسخة تجريبية. العروض والأرقام هنا أمثلة، مش أرباح حقيقية.",
+      payoutLbl: "العمولة",
+      epcLbl: "EPC",
+      crLbl: "التحويل"
+    },
+    en: {
+      lang: "en",
+      title: "Kasbona — offers, links and stats",
+      desc: "Kasbona affiliate panel: ready-made offers, a link generator, and click and earnings stats.",
+      brand: "Kasbona",
+      brandSub: "Offers panel",
+      demoPill: "Demo build",
+      heroEyebrow: "Partner panel",
+      heroTitle: "Offers ready, a link in a second, numbers in front of you",
+      heroLede: "Pick an offer, build a link with your own tag, and follow clicks and conversions in one place. Built to work on a phone first.",
+      ctaOffers: "See the offers",
+      ctaLink: "Make a link",
+      todayLabel: "Today's activity",
+      demoTag: "Sample data",
+      miniClicks: "Clicks",
+      miniConversions: "Conversions",
+      miniEarn: "Earnings",
+      statsTitle: "Your numbers",
+      stat_balance: "Balance",
+      stat_conversions: "Conversions",
+      stat_clicks: "Clicks",
+      stat_cr: "Conversion rate",
+      offersTitle: "Offers",
+      offersSub: "Sample offers until the network account is connected. Pick what fits your audience.",
+      genTitle: "Link generator",
+      genSub: "Choose an offer, add a sub-id so you know where the click came from, and take the link.",
+      genOfferLabel: "Offer",
+      genSubLabel: "Sub-id (optional)",
+      genSubPh: "story1",
+      genBtn: "Generate link",
+      copy: "Copy",
+      copied: "Copied",
+      genNote: "Demo link: it opens the offer page here until the feed is connected.",
+      genEmpty: "Choose an offer first",
+      chartTitle: "Last 7 days",
+      ringTitle: "Conversion rate",
+      actTitle: "Recent activity",
+      thTime: "Time",
+      thOffer: "Offer",
+      thCountry: "Country",
+      thStatus: "Status",
+      thPayout: "Payout",
+      st_ok: "Approved",
+      st_pend: "Pending",
+      st_no: "Rejected",
+      makeLink: "Make link",
+      openOffer: "View offer",
+      footBrand: "Kasbona",
+      footPrivacy: "Privacy",
+      footTerms: "Terms",
+      footOffers: "Offers",
+      footNote: "Demo build. The offers and figures here are samples, not real earnings.",
+      payoutLbl: "Payout",
+      epcLbl: "EPC",
+      crLbl: "CR"
+    }
+  };
+
+  var state = {
+    lang: (localStorage.getItem("kasbona.lang") === "en") ? "en" : "ar",
+    filter: "all"
+  };
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+  }
+  function pick(obj) {
+    return obj && (obj[state.lang] || obj.ar) || "";
+  }
+  function fmt(num, decimals) {
+    var d = typeof decimals === "number" ? decimals : 0;
+    var fixed = Number(num).toFixed(d);
+    var parts = fixed.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return parts.join(".");
+  }
+
+  /* ---------- static text ---------- */
+  function applyStatic() {
+    var html = document.documentElement;
+    html.lang = state.lang;
+    html.dir = state.lang === "ar" ? "rtl" : "ltr";
+    document.title = t("title");
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t("desc"));
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (I18N[state.lang][key]) el.setAttribute("placeholder", I18N[state.lang][key]);
+    });
+    var lbl = document.getElementById("langLabel");
+    if (lbl) lbl.textContent = state.lang === "ar" ? "EN" : "ع";
+    var genSubInput = document.getElementById("genSub");
+    if (genSubInput) genSubInput.placeholder = t("genSubPh");
+  }
+
+  /* ---------- stats ---------- */
+  function renderStats() {
+    var grid = document.getElementById("statGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    DATA.stats.forEach(function (s, i) {
+      var card = document.createElement("div");
+      card.className = "stat-card";
+      var label = t("stat_" + s.id);
+      var prefix = s.prefix || "";
+      var suffix = s.suffix || "";
+      card.innerHTML =
+        '<span class="stat-label">' + label + "</span>" +
+        '<div class="stat-value" data-count="' + s.value + '" data-decimals="' + (s.decimals || 0) + '"' +
+        ' data-prefix="' + prefix + '" data-suffix="' + suffix + '">' +
+        prefix + fmt(0, s.decimals) + suffix + "</div>" +
+        '<div class="stat-delta' + (s.down ? " down" : "") + '">' +
+        (s.down ? "▼" : "▲") + " " + s.delta + "</div>";
+      grid.appendChild(card);
+      setTimeout(function () { animateCount(card.querySelector("[data-count]")); }, reduceMotion ? 0 : 120 * i);
+    });
+  }
+
+  function animateCount(el) {
+    if (!el) return;
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-decimals"), 10) || 0;
+    var pre = el.getAttribute("data-prefix") || "";
+    var suf = el.getAttribute("data-suffix") || "";
+    if (reduceMotion) { el.textContent = pre + fmt(target, dec) + suf; return; }
+    var dur = 1100, start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + fmt(target * eased, dec) + suf;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = pre + fmt(target, dec) + suf;
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- offers ---------- */
+  function renderChips() {
+    var wrap = document.getElementById("chips");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    DATA.categories.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (state.filter === c.id ? " active" : "");
+      b.textContent = pick(c);
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", state.filter === c.id ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.filter = c.id;
+        renderChips();
+        renderOffers();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderOffers() {
+    var grid = document.getElementById("offerGrid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    var list = DATA.offers.filter(function (o) {
+      return state.filter === "all" || o.cat === state.filter;
+    });
+    list.forEach(function (o, i) {
+      var card = document.createElement("article");
+      card.className = "offer-card";
+      card.style.animationDelay = reduceMotion ? "0ms" : Math.min(i, 8) * 45 + "ms";
+      var badge = o.badge ? '<span class="badge ' + o.badge + '">' + (o.badge === "hot" ? (state.lang === "ar" ? "مطلوب" : "HOT") : (state.lang === "ar" ? "جديد" : "NEW")) + "</span>" : "";
+      card.innerHTML =
+        '<div class="offer-top">' +
+          '<span class="offer-icon" aria-hidden="true">' + o.icon + "</span>" +
+          '<div style="min-width:0">' +
+            '<div class="offer-name">' + pick(o).name + "</div>" +
+            '<div class="offer-cat">' + pick(o).cat + "</div>" +
+          "</div>" + badge +
+        "</div>" +
+        '<div class="offer-nums">' +
+          '<div class="offer-num"><span>' + t("payoutLbl") + '</span><b class="pay">$' + fmt(o.payout, 2) + "</b></div>" +
+          '<div class="offer-num"><span>' + t("epcLbl") + "</span><b>$" + fmt(o.epc, 3) + "</b></div>" +
+          '<div class="offer-num"><span>' + t("crLbl") + "</span><b>" + fmt(o.cr, 1) + "%</b></div>" +
+        "</div>" +
+        '<div class="offer-foot">' +
+          '<button class="btn btn-primary" type="button" data-make="' + o.id + '">' + t("makeLink") + "</button>" +
+          '<button class="offer-link" type="button" data-open="' + o.id + '">' + t("openOffer") + "</button>" +
+        "</div>";
+      grid.appendChild(card);
+    });
+
+    grid.querySelectorAll("[data-make]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-make");
+        var sel = document.getElementById("genOffer");
+        if (sel) sel.value = id;
+        document.getElementById("generator").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        setTimeout(function () { buildLink(id); }, reduceMotion ? 0 : 420);
+      });
+    });
+    grid.querySelectorAll("[data-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-open");
+        window.location.href = "go.html?o=" + encodeURIComponent(id);
+      });
+    });
+  }
+
+  /* ---------- generator ---------- */
+  function fillOfferSelect() {
+    var sel = document.getElementById("genOffer");
+    if (!sel) return;
+    sel.innerHTML = "";
+    DATA.offers.forEach(function (o) {
+      var opt = document.createElement("option");
+      opt.value = o.id;
+      opt.textContent = pick(o).name + " · $" + fmt(o.payout, 2);
+      sel.appendChild(opt);
+    });
+  }
+
+  function buildLink(offerId) {
+    var sel = document.getElementById("genOffer");
+    var id = offerId || (sel && sel.value);
+    if (!id) return;
+    var subEl = document.getElementById("genSub");
+    var sub = subEl ? subEl.value.trim().replace(/[^A-Za-z0-9_-]/g, "") : "";
+    var url = "https://kasbona.github.io/go.html?o=" + encodeURIComponent(id) + (sub ? "&s=" + encodeURIComponent(sub) : "");
+    var out = document.getElementById("genOut");
+    var input = document.getElementById("genLink");
+    if (input) input.value = url;
+    if (out) out.hidden = false;
+  }
+
+  function setupGenerator() {
+    var form = document.getElementById("genForm");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        buildLink();
+      });
+    }
+    var copy = document.getElementById("copyBtn");
+    if (copy) {
+      copy.addEventListener("click", function () {
+        var input = document.getElementById("genLink");
+        if (!input || !input.value) return;
+        var done = function () { showToast(t("copied")); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(input.value).then(done, function () { legacyCopy(input); done(); });
+        } else {
+          legacyCopy(input); done();
+        }
+      });
+    }
+  }
+
+  function legacyCopy(input) {
+    input.removeAttribute("readonly");
+    input.select();
+    input.setSelectionRange(0, input.value.length);
+    try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+    input.setAttribute("readonly", "readonly");
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+  }
+
+  /* ---------- chart ---------- */
+  function renderBars() {
+    var wrap = document.getElementById("bars");
+    if (!wrap) return;
+    var max = Math.max.apply(null, DATA.chart.map(function (d) { return d.clicks; }));
+    wrap.innerHTML = "";
+    DATA.chart.forEach(function (d) {
+      var col = document.createElement("div");
+      col.className = "bar-col";
+      var h = Math.round((d.clicks / max) * 100);
+      col.innerHTML =
+        '<span class="bar-val">' + fmt(d.clicks, 0) + "</span>" +
+        '<div class="bar" style="height:' + h + '%"></div>' +
+        '<span class="bar-lbl">' + pick(d) + "</span>";
+      wrap.appendChild(col);
+    });
+  }
+
+  function renderRing() {
+    var crStat = DATA.stats.filter(function (s) { return s.id === "cr"; })[0];
+    var pct = crStat ? crStat.value : 0;
+    var ring = document.getElementById("ringFg");
+    var val = document.getElementById("ringVal");
+    if (val) val.textContent = fmt(pct, 1) + "%";
+    if (!ring) return;
+    var circ = 2 * Math.PI * 50;
+    ring.style.strokeDasharray = circ;
+    var target = circ * (1 - pct / 100);
+    if (reduceMotion) { ring.style.strokeDashoffset = target; return; }
+    ring.style.strokeDashoffset = circ;
+    setTimeout(function () { ring.style.strokeDashoffset = target; }, 220);
+  }
+
+  function renderTopOffers() {
+    var ul = document.getElementById("topOffers");
+    if (!ul) return;
+    var top = DATA.offers.slice().sort(function (a, b) { return b.epc - a.epc; }).slice(0, 3);
+    var max = top.length ? top[0].epc : 1;
+    ul.innerHTML = "";
+    top.forEach(function (o) {
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<div class="top-line"><span>' + pick(o).name + "</span><b>$" + fmt(o.epc, 3) + "</b></div>" +
+        '<div class="top-track"><div class="top-fill" data-w="' + Math.round((o.epc / max) * 100) + '"></div></div>';
+      ul.appendChild(li);
+    });
+    setTimeout(function () {
+      ul.querySelectorAll(".top-fill").forEach(function (f) {
+        f.style.width = f.getAttribute("data-w") + "%";
+      });
+    }, reduceMotion ? 0 : 300);
+  }
+
+  /* ---------- activity ---------- */
+  function renderActivity() {
+    var body = document.getElementById("actBody");
+    if (!body) return;
+    body.innerHTML = "";
+    DATA.activity.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + r.time + "</td>" +
+        "<td>" + r.offer + "</td>" +
+        "<td>" + r.country + "</td>" +
+        '<td><span class="st ' + r.status + '">' + t("st_" + r.status) + "</span></td>" +
+        '<td class="pay-cell' + (r.payout ? "" : " zero") + '">' + (r.payout ? "$" + fmt(r.payout, 2) : "—") + "</td>";
+      body.appendChild(tr);
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function setupReveal() {
+    var items = document.querySelectorAll(".reveal");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+
+    var bars = document.getElementById("bars");
+    if (bars) {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { bars.classList.add("in"); io2.unobserve(bars); }
+        });
+      }, { threshold: 0.3 });
+      io2.observe(bars);
+    }
+  }
+
+  /* ---------- boot ---------- */
+  function renderAll() {
+    applyStatic();
+    renderStats();
+    renderChips();
+    renderOffers();
+    fillOfferSelect();
+    renderBars();
+    renderRing();
+    renderTopOffers();
+    renderActivity();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    renderAll();
+    setupGenerator();
+    setupReveal();
+
+    var toggle = document.getElementById("langToggle");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        state.lang = state.lang === "ar" ? "en" : "ar";
+        localStorage.setItem("kasbona.lang", state.lang);
+        var out = document.getElementById("genOut");
+        var hadLink = out && !out.hidden;
+        renderAll();
+        if (hadLink) buildLink();
+      });
+    }
+  });
+})();

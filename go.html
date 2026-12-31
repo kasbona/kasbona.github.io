@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العرض — كسبونة | Offer — Kasbona</title>
+<meta name="description" content="صفحة عرض تجريبية على كسبونة. Kasbona demo offer page.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <a class="brand" href="./">
+    <span class="brand-mark" aria-hidden="true">ك</span>
+    <span class="brand-text">
+      <strong data-i18n="brand">كسبونة</strong>
+      <small data-i18n="brandSub">لوحة العروض</small>
+    </span>
+  </a>
+  <div class="topbar-actions">
+    <span class="pill pill-demo" data-i18n="demoPill">نسخة تجريبية</span>
+    <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language"><span id="langLabel">EN</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="gen-panel" style="margin-top:8px">
+    <p class="eyebrow" id="offerCat">—</p>
+    <h1 id="offerName" style="font-size:clamp(1.4rem,6vw,2rem)">—</h1>
+    <p class="lede" id="offerDesc" style="margin-top:10px">—</p>
+
+    <div class="offer-nums" style="margin-top:18px;max-width:420px">
+      <div class="offer-num"><span id="lblPayout">العمولة</span><b class="pay" id="offerPayout">—</b></div>
+      <div class="offer-num"><span id="lblEpc">EPC</span><b id="offerEpc">—</b></div>
+      <div class="offer-num"><span id="lblCr">التحويل</span><b id="offerCr">—</b></div>
+    </div>
+
+    <p class="gen-note" id="demoNote">لينك تجريبي: العرض ده لسه مش متوصل بالشبكة، فالصفحة دي بتشرح إن اللينك شغال.</p>
+
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="./" id="backBtn">رجوع للوحة</a>
+      <button class="btn btn-ghost" type="button" id="copyBtn">نسخ اللينك</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-brand"><span class="brand-mark small" aria-hidden="true">ك</span><span data-i18n="footBrand">كسبونة</span></div>
+  <p class="foot-note" data-i18n="footNote">نسخة تجريبية. العروض والأرقام هنا أمثلة، مش أرباح حقيقية.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  var DATA = window.KASBONA_DATA;
+  var params = new URLSearchParams(location.search);
+  var id = params.get("o") || "";
+  var sub = params.get("s") || "";
+  var lang = localStorage.getItem("kasbona.lang") === "en" ? "en" : "ar";
+  var T = {
+    ar: {
+      title: "العرض — كسبونة", back: "رجوع للوحة", copy: "نسخ اللينك", copied: "اتنسخ",
+      note: "لينك تجريبي: العرض ده لسه مش متوصل بالشبكة، فالصفحة دي بتشرح إن اللينك شغال.",
+      payout: "العمولة", epc: "EPC", cr: "التحويل", missing: "مفيش عرض بالرقم ده",
+      brandSub: "لوحة العروض", demoPill: "نسخة تجريبية", brand: "كسبونة",
+      footNote: "نسخة تجريبية. العروض والأرقام هنا أمثلة، مش أرباح حقيقية.",
+      sub: "الاسم الفرعي"
+    },
+    en: {
+      title: "Offer — Kasbona", back: "Back to the panel", copy: "Copy link", copied: "Copied",
+      note: "Demo link: this offer is not connected to a network yet, so this page shows that the link works.",
+      payout: "Payout", epc: "EPC", cr: "CR", missing: "No offer with that id",
+      brandSub: "Offers panel", demoPill: "Demo build", brand: "Kasbona",
+      footNote: "Demo build. The offers and figures here are samples, not real earnings.",
+      sub: "Sub-id"
+    }
+  };
+  var L = T[lang];
+
+  function fmt(n, d) {
+    var p = Number(n).toFixed(d).split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return p.join(".");
+  }
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = L.title;
+  document.getElementById("langLabel").textContent = lang === "ar" ? "EN" : "ع";
+  document.getElementById("backBtn").textContent = L.back;
+  document.getElementById("copyBtn").textContent = L.copy;
+  document.getElementById("demoNote").textContent = L.note;
+  document.getElementById("lblPayout").textContent = L.payout;
+  document.getElementById("lblEpc").textContent = L.epc;
+  document.getElementById("lblCr").textContent = L.cr;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var k = el.getAttribute("data-i18n");
+    var map = { brand: L.brand, brandSub: L.brandSub, demoPill: L.demoPill, footBrand: L.brand, footNote: L.footNote };
+    if (map[k]) el.textContent = map[k];
+  });
+
+  var offer = (DATA.offers || []).filter(function (o) { return o.id === id; })[0];
+  if (!offer) {
+    document.getElementById("offerName").textContent = L.missing;
+    document.getElementById("offerCat").textContent = "404";
+    document.getElementById("offerDesc").textContent = "";
+  } else {
+    var tr = offer[lang] || offer.ar;
+    document.getElementById("offerName").textContent = tr.name;
+    document.getElementById("offerCat").textContent = tr.cat + (sub ? " · " + L.sub + ": " + sub : "");
+    document.getElementById("offerDesc").textContent = tr.desc;
+    document.getElementById("offerPayout").textContent = "$" + fmt(offer.payout, 2);
+    document.getElementById("offerEpc").textContent = "$" + fmt(offer.epc, 3);
+    document.getElementById("offerCr").textContent = fmt(offer.cr, 1) + "%";
+  }
+
+  document.getElementById("langToggle").addEventListener("click", function () {
+    localStorage.setItem("kasbona.lang", lang === "ar" ? "en" : "ar");
+    location.reload();
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var el = document.getElementById("toast");
+    var url = location.href;
+    function done() {
+      el.textContent = L.copied;
+      el.classList.add("show");
+      setTimeout(function () { el.classList.remove("show"); }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
