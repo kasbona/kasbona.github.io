@@ -1,42 +1,34 @@
-# كسبونة · Kasbona
+# Kasbona
 
-لوحة عروض للتسويق بالعمولة: عروض، مولّد لينكات، وإحصائيات. عربي وإنجليزي بزر تبديل، ومبنية للموبايل الأول.
+Affiliate panel: offers, a smart link generator, and performance stats. English first, Arabic available with the language toggle. Mobile first.
 
-Affiliate panel: offers, a link generator and stats. Arabic and English with a language toggle, mobile first.
+Live: https://kasbona.github.io/
 
-## النسخة الحالية / Current version
+## Current version
 
-نسخة تجريبية. كل العروض والأرقام في `data.js` أمثلة، مش أرباح حقيقية.
+Preview build. Every offer, payout and figure in `data.js` is sample data, not real earnings, and the offer names are placeholders rather than live partner campaigns.
 
-Demo build. Every offer and figure in `data.js` is sample data, not real earnings.
-
-## التشغيل / Running it
-
-الموقع ثابت بالكامل، مفيش build step. افتح `index.html` أو ارفع الملفات زي ما هي.
+## Running it
 
 Static site, no build step. Open `index.html` or serve the folder as is.
 
-## الملفات / Files
+## Files
 
-| ملف | وظيفته |
+| File | Purpose |
 | --- | --- |
-| `index.html` | اللوحة: الإحصائيات، العروض، مولّد اللينكات، الرسم البياني، النشاط |
-| `go.html` | صفحة اللينك المولّد (تجريبية) |
-| `styles.css` | التصميم، RTL و LTR، الحركة |
-| `app.js` | التبديل بين العربي والإنجليزي، رسم العروض، العدادات |
-| `data.js` | **كل البيانات** — العروض، الأرقام، النشاط |
-| `404.html` | صفحة الخطأ |
-| `privacy.html`, `terms.html` | الخصوصية والشروط |
-| `sitemap.xml`, `robots.txt` | للفهرسة |
+| `index.html` | The panel: stats, offers, link generator, charts, activity |
+| `about.html` | What Kasbona is, how offers and payouts work |
+| `go.html` | Landing page for a generated link |
+| `styles.css` | Layout, RTL and LTR, motion |
+| `app.js` | Language toggle, offer rendering, counters, charts |
+| `data.js` | All data: offers, stats, chart, activity |
+| `404.html`, `privacy.html`, `terms.html` | Error, privacy and terms pages |
+| `sitemap.xml`, `robots.txt` | Indexing |
 
-## ربط الشبكة لاحقًا / Connecting a real feed
+## Connecting a real feed
 
-عدّل `data.js` بس، وخلي نفس الشكل: `offers` و`stats` و`chart` و`activity`. لما يبقى فيه حساب شبكة حقيقي، بدّل اللينك اللي بيتبني في `buildLink()` داخل `app.js` بلينك التتبع بتاع الشبكة، وزوّد الكود الفرعي عليه.
+Only `data.js` needs to change. Keep the same shape (`offers`, `stats`, `chart`, `activity`). When a real CPA network account is live, point `buildLink()` in `app.js` at the network tracking URL and append the sub-id there.
 
-Only `data.js` needs to change. When a real CPA network account exists, point `buildLink()` in `app.js` at the network's tracking URL and append the sub-id there.
-
-## الاستضافة / Hosting
-
-GitHub Pages من الفرع `main`، الجذر. الرابط: https://kasbona.github.io/
+## Hosting
 
 GitHub Pages, `main` branch, repository root.

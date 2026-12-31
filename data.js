@@ -9,13 +9,14 @@
    fetch it and assign it before app.js runs.
 
    IMPORTANT: the offers, payouts and statistics below are SAMPLE DATA
-   for the demo build. They are not real earnings.
+   for the preview build. They are not real earnings, and the offer
+   names are placeholders, not live partner campaigns.
 ------------------------------------------------------------------ */
 window.KASBONA_DATA = {
   demo: true,
 
   stats: [
-    { id: "balance",    value: 48.20,  prefix: "$", decimals: 2, delta: "+12.4%" },
+    { id: "balance",     value: 48.20, prefix: "$", decimals: 2, delta: "+12.4%" },
     { id: "conversions", value: 1284,  decimals: 0, delta: "+6.1%" },
     { id: "clicks",      value: 3940,  decimals: 0, delta: "+18.7%" },
     { id: "cr",          value: 12.4,  suffix: "%", decimals: 1, delta: "-0.8%", down: true }
@@ -34,14 +35,14 @@ window.KASBONA_DATA = {
     {
       id: "dragon-legend", icon: "🐉", cat: "games", badge: "hot",
       payout: 1.20, epc: 0.084, cr: 9.2,
-      ar: { name: "Dragon Legend", cat: "لعبة موبايل", desc: "تسجيل جديد داخل اللعبة" },
+      ar: { name: "Dragon Legend", cat: "لعبة موبايل", desc: "تسجيل لاعب جديد" },
       en: { name: "Dragon Legend", cat: "Mobile game", desc: "New player sign-up" }
     },
     {
-      id: "cash-app-trial", icon: "💳", cat: "finance", badge: "new",
+      id: "pocketpay-trial", icon: "💳", cat: "finance", badge: "new",
       payout: 3.40, epc: 0.152, cr: 6.8,
-      ar: { name: "Cash App Trial", cat: "محفظة إلكترونية", desc: "تفعيل حساب جديد" },
-      en: { name: "Cash App Trial", cat: "E-wallet", desc: "New account activation" }
+      ar: { name: "PocketPay Trial", cat: "محفظة إلكترونية", desc: "تفعيل حساب جديد" },
+      en: { name: "PocketPay Trial", cat: "E-wallet", desc: "New account activation" }
     },
     {
       id: "photo-ai", icon: "🪄", cat: "apps", badge: null,
@@ -53,7 +54,7 @@ window.KASBONA_DATA = {
       id: "fit-tracker", icon: "🏃", cat: "apps", badge: null,
       payout: 1.05, epc: 0.073, cr: 8.9,
       ar: { name: "Fit Tracker Pro", cat: "صحة ورياضة", desc: "تسجيل في التطبيق" },
-      en: { name: "Fit Tracker Pro", cat: "Health and fitness", desc: "In-app sign-up" }
+      en: { name: "Fit Tracker Pro", cat: "Health & fitness", desc: "In-app sign-up" }
     },
     {
       id: "spin-cash", icon: "🎰", cat: "games", badge: "hot",
@@ -62,16 +63,16 @@ window.KASBONA_DATA = {
       en: { name: "Spin & Cash", cat: "Casino game", desc: "First deposit" }
     },
     {
-      id: "shein-drop", icon: "🛍️", cat: "shopping", badge: null,
+      id: "styledrop", icon: "🛍️", cat: "shopping", badge: null,
       payout: 4.20, epc: 0.196, cr: 4.6,
-      ar: { name: "Shein Drop", cat: "تسوق أونلاين", desc: "أول أوردر" },
-      en: { name: "Shein Drop", cat: "Online shopping", desc: "First order" }
+      ar: { name: "StyleDrop Fashion", cat: "تسوق أونلاين", desc: "أول أوردر" },
+      en: { name: "StyleDrop Fashion", cat: "Online shopping", desc: "First order" }
     },
     {
-      id: "tiktok-boost", icon: "📈", cat: "social", badge: null,
+      id: "socialboost", icon: "📈", cat: "social", badge: null,
       payout: 0.95, epc: 0.058, cr: 13.1,
-      ar: { name: "TikTok Boost", cat: "سوشيال ميديا", desc: "تسجيل في الأداة" },
-      en: { name: "TikTok Boost", cat: "Social media", desc: "Tool sign-up" }
+      ar: { name: "SocialBoost Pro", cat: "سوشيال ميديا", desc: "تسجيل في الأداة" },
+      en: { name: "SocialBoost Pro", cat: "Social media", desc: "Tool sign-up" }
     },
     {
       id: "loan-match", icon: "🏦", cat: "finance", badge: null,
@@ -104,11 +105,12 @@ window.KASBONA_DATA = {
   ],
 
   activity: [
-    { time: "11:42", offer: "Cash App Trial",   country: "EG", status: "ok",   payout: 3.40 },
-    { time: "11:18", offer: "Dragon Legend",    country: "SA", status: "ok",   payout: 1.20 },
-    { time: "10:55", offer: "Spin & Cash",      country: "AE", status: "pend", payout: 2.10 },
-    { time: "10:31", offer: "Photo AI Studio",  country: "EG", status: "ok",   payout: 0.85 },
-    { time: "09:58", offer: "Shein Drop",       country: "KW", status: "no",   payout: 0 },
-    { time: "09:20", offer: "Fit Tracker Pro",  country: "EG", status: "ok",   payout: 1.05 }
+    { time: "11:42", offer: "PocketPay Trial",   country: "AE", status: "ok",   payout: 3.40 },
+    { time: "11:18", offer: "Dragon Legend",     country: "SA", status: "ok",   payout: 1.20 },
+    { time: "10:55", offer: "Spin & Cash",       country: "KW", status: "pend", payout: 2.10 },
+    { time: "10:31", offer: "Photo AI Studio",   country: "QA", status: "ok",   payout: 0.85 },
+    { time: "09:58", offer: "StyleDrop Fashion", country: "GB", status: "ok",   payout: 4.20 },
+    { time: "09:20", offer: "Fit Tracker Pro",   country: "US", status: "ok",   payout: 1.05 },
+    { time: "08:47", offer: "Loan Match",        country: "DE", status: "no",   payout: 0 }
   ]
 };
