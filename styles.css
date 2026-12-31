@@ -202,6 +202,7 @@ main{
   transition:all .2s ease;
 }
 .chip:hover{color:var(--text);background:rgba(255,255,255,.08)}
+a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .chip.active{
   color:#0a0f1c;background:linear-gradient(135deg,var(--acc2),#67e8f9);
   border-color:transparent;font-weight:800;
