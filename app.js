@@ -325,7 +325,7 @@
         '<div class="offer-nums">' +
           '<div class="offer-num"><span>' + t("payoutLbl") + '</span><b class="pay">' + money(o.payout, 2, o.currency) + "</b></div>" +
           '<div class="offer-num"><span>' + t("epcLbl") + "</span><b>" + money(o.epc, 3, o.currency) + "</b></div>" +
-          '<div class="offer-num"><span>' + t("crLbl") + "</span><b>" + fmt(o.cr, 1) + "%</b></div>" +
+          '<div class="offer-num"><span>' + t("crLbl") + "</span><b>" + fmt(o.cr, 2) + "%</b></div>" +
         "</div>" +
         '<div class="offer-foot">' +
           '<button class="btn btn-primary" type="button" data-make="' + o.id + '">' + t("makeLink") + "</button>" +

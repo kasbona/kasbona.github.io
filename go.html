@@ -131,7 +131,7 @@
       document.getElementById("offerDesc").textContent = copy.desc || "";
       document.getElementById("offerPayout").textContent = money(offer.payout, 2, offer.currency);
       document.getElementById("offerEpc").textContent = offer.epc ? money(offer.epc, 3, offer.currency) : "-";
-      document.getElementById("offerCr").textContent = offer.cr ? fmt(offer.cr, 1) + "%" : "-";
+      document.getElementById("offerCr").textContent = offer.cr ? fmt(offer.cr, 2) + "%" : "-";
     }
 
     /* A real network URL means this page is a redirect endpoint: send the
