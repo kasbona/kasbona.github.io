@@ -29,7 +29,7 @@
       stat_countries: "Countries covered",
       stat_categories: "Categories",
       marketsTitle: "Browse by market",
-      marketsSub: "Country and campaign-type pages built from the same live feed: what is live there, what it pays, and how to track it.",
+      marketsSub: "Pages built from the same live feed: what is live there, what it pays, and how to track it. More markets go up as the feed fills out.",
       offersTitle: "Live offers",
       offersSub: "Active CPAGRIP campaigns for Gulf and Western traffic. Payouts are per approved conversion, set by the network, and can change without notice.",
       genTitle: "Smart link generator",
