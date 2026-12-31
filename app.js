@@ -179,7 +179,8 @@
         ' data-prefix="' + prefix + '" data-suffix="' + suffix + '">' +
         prefix + fmt(0, s.decimals) + suffix + "</div>" +
         '<div class="stat-delta' + (s.down ? " down" : "") + '">' +
-        (s.down ? "▼" : "▲") + " " + s.delta + "</div>";
+        '<span aria-hidden="true">' + (s.down ? "▼" : "▲") + '</span>' +
+        '<span dir="ltr">' + s.delta + "</span></div>";
       grid.appendChild(card);
       setTimeout(function () { animateCount(card.querySelector("[data-count]")); }, reduceMotion ? 0 : 120 * i);
     });

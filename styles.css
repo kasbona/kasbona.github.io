@@ -329,7 +329,7 @@ html[dir="ltr"] .field select{background-position:calc(100% - 18px) 50%,calc(100
 
 /* ---------- activity ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.02)}
-.act-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:440px}
+.act-table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:0}
 .act-table th{
   text-align:start;font-weight:600;color:var(--muted);font-size:.72rem;
   padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
@@ -385,6 +385,12 @@ html[dir="ltr"] .field select{background-position:calc(100% - 18px) 50%,calc(100
 .page-card{
   background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
   border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,4vw,24px);
+}
+
+@media(max-width:520px){
+  .act-table{font-size:.76rem}
+  .act-table th,.act-table td{padding:9px 7px}
+  .bar{max-width:26px}
 }
 
 @media(prefers-reduced-motion:reduce){
