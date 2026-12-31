@@ -1065,7 +1065,9 @@ window.KasbonaLink = (function () {
     return url.replace(/[?&][A-Za-z0-9_.-]+=\{[^}]*\}/, "");
   }
 
-  function build(offer, sub) {
+  /* The URL a visitor is finally sent to: the network's tracking URL with
+     the sub-id filled in. */
+  function target(offer, sub) {
     if (!offer) return "";
     var s = sanitizeSub(sub);
     var param = offer.subIdParam || meta().subIdParam || "s1";
@@ -1086,7 +1088,16 @@ window.KasbonaLink = (function () {
     return url;
   }
 
-  return { sanitizeSub: sanitizeSub, offerById: offerById, isLive: isLive, build: build };
+  /* The short link we hand out: /go/<slug>/ on this domain, with the
+     placement's sub-id as ?s=. That page does the redirect. */
+  function build(offer, sub) {
+    if (!offer) return "";
+    var s = sanitizeSub(sub);
+    var base = (meta().siteOrigin || "") + "/go/" + encodeURIComponent(offer.id) + "/";
+    return s ? base + "?s=" + encodeURIComponent(s) : base;
+  }
+
+  return { sanitizeSub: sanitizeSub, offerById: offerById, isLive: isLive, build: build, target: target };
 })();
 
 /* ------------------------------------------------------------------

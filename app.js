@@ -513,7 +513,7 @@
         "<td>" + esc(catLabel(o.category)) + "</td>" +
         "<td>" + esc(countryOf(o)) + "</td>" +
         '<td class="pay-cell">' + esc(money(o.payout, 2, o.currency)) + "</td>" +
-        '<td><a class="offer-link" href="go.html?o=' + encodeURIComponent(o.id) + '">' + esc(t("linkOpen")) + "</a></td>";
+        '<td><a class="offer-link" href="go/' + encodeURIComponent(o.id) + '/">' + esc(t("linkOpen")) + "</a></td>";
       body.appendChild(tr);
     });
   }

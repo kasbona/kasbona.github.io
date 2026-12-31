@@ -117,7 +117,7 @@
     document.getElementById("lblCr").textContent = L.cr;
 
     var offer = LINK ? LINK.offerById(id) : null;
-    var target = offer ? LINK.build(offer, sub) : "";
+    var target = offer ? LINK.target(offer, sub) : "";
     var live = !!(offer && LINK.isLive(offer) && target);
 
     if (!offer) {
