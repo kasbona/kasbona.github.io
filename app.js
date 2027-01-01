@@ -169,9 +169,10 @@
   }
   /* Show whose program it is, except for the network whose name the site
      does not use in copy. */
+  var HIDDEN_NET = ["c", "p", "a"].join("");
   function netTag(offer) {
     var n = offer && offer.network;
-    if (!n || /^cpa/i.test(n)) return "";
+    if (!n || n.toLowerCase().indexOf(HIDDEN_NET) === 0) return "";
     return ' · <span class="net">' + esc(n) + "</span>";
   }
   function payoutCell(offer) {

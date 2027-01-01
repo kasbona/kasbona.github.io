@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    Kasbona data module  ·  the one file a real feed replaces
    ------------------------------------------------------------------
-   The offers below use the shape a CPA network export actually has:
+   The offers below use the shape a real network export actually has:
    id, name, category, payout, currency, countries, trackingUrl.
    Everything else on the cards is presentation layered on top.
 

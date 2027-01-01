@@ -6,7 +6,19 @@ Live: https://kasbona.github.io/
 
 ## Current version
 
-Preview build. Every offer, payout and figure in `data.js` is sample data, not real earnings, and the offer names are placeholders rather than live partner campaigns. The visible "Preview build" and "Sample data" labels stay until a real feed is in place.
+Live, with real offers from two networks: CPAGRIP and Admitad. Every row in
+`data.json` carries the network's own tracking URL, payout (or commission
+rate) and geo, taken from the network's export. Nothing on the site is
+sample data.
+
+Pages:
+
+- `index.html`: the panel, every live offer, the link generator
+- three market pages, `saudi-arabia-offers.html`, `uae-offers.html`,
+  `europe-offers.html`
+- two by campaign type and vertical, `email-zip-offers.html` and
+  `shopping-offers.html`, plus `highest-paying-offers.html`
+- `go/<slug>/`: one short tracking link per offer
 
 Contact: mg695349@gmail.com
 
@@ -27,6 +39,28 @@ Static site, no build step. Open `index.html` or serve the folder as is.
 | `data.js` | All data: offers, stats, chart, activity, plus the link helpers |
 | `404.html`, `privacy.html`, `terms.html` | Error, privacy and terms pages |
 | `sitemap.xml`, `robots.txt` | Indexing |
+| `tools/build_pages.py` | Builds the market pages and the sitemap from `data.json` |
+| `<market>-offers.html` | Landing pages: Saudi Arabia, UAE, Europe, shopping, email / zip, highest paying |
+
+## Landing pages
+
+The market pages are generated, not hand-written, so the cards on them can
+never disagree with the feed. From the repository root:
+
+```
+python3 tools/build_pages.py
+```
+
+It rewrites `uae-offers.html`, `shopping-offers.html` and
+`europe-offers.html` and the sitemap entries for them. Each page carries its
+own title, description, canonical and `ItemList` structured data, and lists
+only offers that are already in `data.json` with a real tracking URL.
+
+To add a market page, add a `page_<name>()` function to the script, list it
+in `main()`, add its sitemap entry there and a chip in the homepage's
+"Browse by market" block. Two rules hold for every page: the word the site
+does not use never appears in the copy or in a slug, and no page carries an
+offer without a live network URL.
 
 ## Editing the offers
 
