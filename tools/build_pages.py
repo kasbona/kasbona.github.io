@@ -24,7 +24,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://kasbona.github.io"
-TODAY = "2027-01-01"
+TODAY = "2027-01-02"
 
 COUNTRIES = {
     "SA": "Saudi Arabia", "AE": "United Arab Emirates", "KW": "Kuwait",
@@ -425,6 +425,156 @@ def page_europe(offers):
     }
 
 
+def commission_range(offers):
+    rates = []
+    for o in offers:
+        for part in re.findall(r"[\d.]+", o.get("payoutLabel") or ""):
+            rates.append(float(part))
+    return (min(rates), max(rates)) if rates else (0.0, 0.0)
+
+
+def page_gulf_market(offers, code, label, slug, title, desc_h1, h1, lede, extra_paras):
+    rows = [o for o in offers if has_country(o, code)]
+    lo, hi = commission_range(rows)
+    markets = sorted({c for o in rows for c in (o.get("countries") or [])})
+    return {
+        "slug": slug,
+        "title": title,
+        "desc": desc_h1,
+        "eyebrow": "Market",
+        "h1": h1,
+        "lede": lede,
+        "stats": [("Live programs", len(rows)), ("Top commission", pct(hi)),
+                  ("Lowest commission", pct(lo)), ("Markets", len(markets))],
+        "groups": [(None, sorted(rows, key=lambda o: -float((o.get("cr") or 0))))],
+        "all_offers": rows,
+        "sections": [
+            ("How commission programs pay", [
+                "Commission is a share of the order value. The shopper clicks your "
+                "link, buys on the brand's own site, and the network records the "
+                "order against your sub-id. The advertiser confirms the order "
+                "afterwards, and returned or cancelled orders do not pay.",
+            ] + extra_paras),
+            ("What to check before you send traffic", [
+                "The conversion rate on each card is how often a click turns into a "
+                "recorded order, and it decides what a placement earns far more than "
+                "the headline rate does. Check the countries on the card too: a "
+                "program that accepts one Gulf market does nothing for the others.",
+            ]),
+            ("How to run one of these", [
+                'Pick a program, build a tracking link in the <a href="./#generator">'
+                "panel's link generator</a> with a sub-id for the placement, and put "
+                "it where that market's traffic already is. Read the network's report "
+                "by sub-id to see which placement paid.",
+            ]),
+        ],
+        "next": [
+            ("./", "The panel: every live offer and the link generator"),
+            ("shopping-offers.html", "Shopping programs for Gulf traffic"),
+            ("uae-offers.html", "Every program that accepts UAE traffic"),
+            ("saudi-arabia-offers.html", "Affiliate offers for Saudi Arabia"),
+        ],
+    }
+
+
+def page_kuwait(offers):
+    rows = [o for o in offers if has_country(o, "KW")]
+    lo, hi = commission_range(rows)
+    return page_gulf_market(
+        offers, "KW", "Kuwait", "kuwait-offers.html",
+        "Kuwait Affiliate Programs: Live Commission Rates",
+        ("%d affiliate programs accept Kuwait traffic: eyewear, fashion, denim and "
+         "a marketplace, with the commission each pays and the countries each "
+         "accepts." % len(rows)),
+        "Affiliate programs for Kuwait traffic",
+        ("%d commission programs accept traffic from Kuwait right now: eyewear, "
+         "fashion, denim and a marketplace. Rates run from %s to %s of the order, "
+         "and each card lists the countries the program accepts."
+         % (len(rows), pct(lo), pct(hi))),
+        ["All %d are retail programs, so the money arrives when someone buys, not "
+         "when they click. A single fashion order can pay more than a hundred "
+         "cheap leads, but only the orders the advertiser confirms are counted."
+         % len(rows)],
+    )
+
+
+def page_qatar(offers):
+    rows = [o for o in offers if has_country(o, "QA")]
+    lo, hi = commission_range(rows)
+    return page_gulf_market(
+        offers, "QA", "Qatar", "qatar-offers.html",
+        "Qatar Affiliate Programs: Live Commission Rates",
+        ("%d affiliate programs live for Qatar traffic: eyewear, a marketplace and a "
+         "fashion retailer, with the commission each pays and the countries each "
+         "accepts." % len(rows)),
+        "Affiliate programs for Qatar traffic",
+        ("%d commission programs accept traffic from Qatar today. All %d are retail "
+         "brands paying a share of the order, from %s to %s. The Gulf feed is still "
+         "filling out, so this page grows as programs are added."
+         % (len(rows), len(rows), pct(lo), pct(hi))),
+        ["Qatar is a smaller set than Saudi Arabia or the UAE in this feed, so "
+         "check the UAE and Saudi pages for programs that also accept Qatar "
+         "traffic before you plan a placement."],
+    )
+
+
+def page_mobile_install(offers):
+    rows = [o for o in offers if o.get("category") == "mobile-install"]
+    pays = fixed_payouts(rows)
+    countries = sorted({c for o in rows for c in (o.get("countries") or [])},
+                       key=lambda c: COUNTRIES.get(c, c))
+    names = [COUNTRIES.get(c, c) for c in countries]
+    return {
+        "slug": "mobile-app-install-offers.html",
+        "title": "Mobile App Install Offers for European Traffic",
+        "desc": ("%d app install campaigns live for European traffic in %s, with the "
+                 "payout, earnings per click and conversion rate from the network."
+                 % (len(rows), ", ".join(names[:-1]) + " and " + names[-1])),
+        "eyebrow": "Vertical",
+        "h1": "Mobile app install offers for European traffic",
+        "lede": ("%d install campaigns accept European traffic, one per market: %s. "
+                 "Every one of them is an Avast One install, and payouts run from %s "
+                 "to %s per approved install."
+                 % (len(rows), ", ".join(names[:-1]) + " and " + names[-1],
+                    money(min(pays)), money(max(pays)))),
+        "stats": [("Live offers", len(rows)), ("Countries", len(countries)),
+                  ("Top payout", money(max(pays))),
+                  ("Lowest payout", money(min(pays)))],
+        "groups": [(None, sorted(rows, key=lambda o: -float(o.get("payout") or 0)))],
+        "all_offers": rows,
+        "sections": [
+            ("What the visitor does", [
+                "Each campaign asks the visitor to install an app and open it. The "
+                "page on the card is written in the language of its market, and the "
+                "advertiser decides what makes an install qualified, so read the "
+                "campaign's own terms in the network before you send traffic to it.",
+            ]),
+            ("How install payouts work", [
+                "The payout is per approved install, not per click. An install the "
+                "advertiser does not confirm pays nothing, and a campaign can stop "
+                "accepting a market without notice.",
+                "Earnings per click on each card is the network's average across its "
+                "publishers. It tells you how the campaign has run for others, not "
+                "what your placement will do, so check your own sub-id report after "
+                "the first few days.",
+            ]),
+            ("How to run one of these", [
+                'Pick a campaign, build a tracking link in the <a href="./#generator">'
+                "panel's link generator</a> with a sub-id for the placement, and put "
+                "it in front of that country's traffic in its own language. One "
+                "campaign covers one market here, so a multi-country placement needs "
+                "a link per country.",
+            ]),
+        ],
+        "next": [
+            ("./", "The panel: every live offer and the link generator"),
+            ("europe-offers.html", "Every campaign that accepts European traffic"),
+            ("email-zip-offers.html", "Email and zip submit campaigns"),
+            ("highest-paying-offers.html", "The highest-paying offers in the feed"),
+        ],
+    }
+
+
 def sitemap(entries):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -448,7 +598,8 @@ def main():
     for o in offers:
         assert o.get("trackingUrl"), "offer %s has no tracking URL" % o.get("id")
 
-    specs = [page_uae(offers), page_shopping(offers), page_europe(offers)]
+    specs = [page_uae(offers), page_shopping(offers), page_europe(offers),
+             page_kuwait(offers), page_qatar(offers), page_mobile_install(offers)]
     for spec in specs:
         assert "cpa" not in spec["slug"].lower(), spec["slug"]
         html = render(spec, offers)
@@ -460,9 +611,12 @@ def main():
 
     entries = [
         ("", TODAY, "daily", "1.0"),
-        ("uae-offers.html", TODAY, "weekly", "0.8"),
-        ("shopping-offers.html", TODAY, "weekly", "0.8"),
-        ("europe-offers.html", TODAY, "weekly", "0.8"),
+        ("kuwait-offers.html", TODAY, "weekly", "0.8"),
+        ("qatar-offers.html", TODAY, "weekly", "0.8"),
+        ("mobile-app-install-offers.html", TODAY, "weekly", "0.8"),
+        ("uae-offers.html", "2027-01-01", "weekly", "0.8"),
+        ("shopping-offers.html", "2027-01-01", "weekly", "0.8"),
+        ("europe-offers.html", "2027-01-01", "weekly", "0.8"),
         ("saudi-arabia-offers.html", "2026-12-31", "weekly", "0.8"),
         ("email-zip-offers.html", "2026-12-31", "weekly", "0.8"),
         ("highest-paying-offers.html", "2026-12-31", "weekly", "0.8"),
