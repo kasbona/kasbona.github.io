@@ -813,36 +813,6 @@ window.KASBONA_DATA = {
       }
     },
     {
-      "id": "diesel-admitad",
-      "name": "Diesel",
-      "category": "shopping",
-      "payout": null,
-      "currency": "USD",
-      "network": "Admitad",
-      "subIdParam": "subid",
-      "countries": [
-        "AE",
-        "SA",
-        "KW"
-      ],
-      "trackingUrl": "https://bywiola.com/g/idw1vvlz5l134cf9e99d8716e55fa2/?ulp=https%3A%2F%2Fae.diesel.com%2Fae_en",
-      "payoutLabel": "4.20%",
-      "commission": "4.20%",
-      "cr": 0.0,
-      "icon": "👖",
-      "badge": null,
-      "copy": {
-        "en": {
-          "cat": "Shopping",
-          "desc": "Commission 4.20% on a paid order."
-        },
-        "ar": {
-          "cat": "تسوق",
-          "desc": "عمولة 4.20% على الطلب المدفوع."
-        }
-      }
-    },
-    {
       "id": "nazih-admitad",
       "name": "Nazih",
       "category": "shopping",
@@ -1009,7 +979,7 @@ window.KASBONA_DATA = {
       "trackingUrl": "https://xmknb.com/g/6z621dqopy134cf9e99d080b20079f/?ulp=https%3A%2F%2Fwww.palazzoversace.ae%2F",
       "payoutLabel": "9%",
       "commission": "9%",
-      "cr": 0.0,
+      "cr": 0,
       "icon": "🏨",
       "badge": null,
       "copy": {

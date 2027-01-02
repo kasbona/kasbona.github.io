@@ -488,7 +488,7 @@ def page_kuwait(offers):
          "accepts." % len(rows)),
         "Affiliate programs for Kuwait traffic",
         ("%d commission programs accept traffic from Kuwait right now: eyewear, "
-         "fashion, denim and a marketplace. Rates run from %s to %s of the order, "
+         "fashion and a marketplace. Rates run from %s to %s of the order, "
          "and each card lists the countries the program accepts."
          % (len(rows), pct(lo), pct(hi))),
         ["All %d are retail programs, so the money arrives when someone buys, not "
