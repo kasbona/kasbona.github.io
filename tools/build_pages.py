@@ -445,7 +445,7 @@ def page_gulf_market(offers, code, label, slug, title, desc_h1, h1, lede, extra_
         "h1": h1,
         "lede": lede,
         "stats": [("Live programs", len(rows)), ("Top commission", pct(hi)),
-                  ("Lowest commission", pct(lo)), ("Markets", len(markets))],
+                  ("Lowest commission", pct(lo)), ("Countries served", len(markets))],
         "groups": [(None, sorted(rows, key=lambda o: -float((o.get("cr") or 0))))],
         "all_offers": rows,
         "sections": [
