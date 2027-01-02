@@ -575,6 +575,87 @@ def page_mobile_install(offers):
     }
 
 
+REDIRECTS = {
+    # page folded into a richer market page until the feed gives it depth
+    "qatar-offers.html": "uae-offers.html",
+}
+
+
+def redirect_stub(target):
+    return """<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moved | Kasbona</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{site}/{target}">
+<meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+<p>This page has moved to <a href="{target}">{site}/{target}</a>.</p>
+<script>location.replace("{target}" + location.search + location.hash);</script>
+</body>
+</html>
+""".format(site=SITE, target=target)
+
+
+def page_australia(offers):
+    rows = [o for o in offers if has_country(o, "AU")]
+    pays = fixed_payouts(rows)
+    epcs = [float(o["epc"]) for o in rows if o.get("epc")]
+    return {
+        "slug": "australia-offers.html",
+        "title": "Australia Affiliate Offers: Live Payouts and EPC",
+        "desc": ("%d live affiliate campaigns for Australian traffic, with payout, "
+                 "earnings per click and conversion rate from the network, and what "
+                 "each campaign asks the visitor to do." % len(rows)),
+        "eyebrow": "Market",
+        "h1": "Affiliate offers for Australian traffic",
+        "lede": ("%d active campaigns accept Australian traffic. Three are email and "
+                 "zip submits and one is a gaming browser install. Payouts run from "
+                 "%s to %s per approved conversion, and every one of them has "
+                 "reported earnings per click."
+                 % (len(rows), money(min(pays)), money(max(pays)))),
+        "stats": [("Live offers", len(rows)), ("Top payout", money(max(pays))),
+                  ("Lowest payout", money(min(pays))),
+                  ("Top EPC", "$%.3f" % max(epcs) if epcs else "-")],
+        "groups": [(None, sorted(rows, key=lambda o: -float(o.get("payout") or 0)))],
+        "all_offers": rows,
+        "sections": [
+            ("What these campaigns ask for", [
+                "Three of them are email and zip submits: the visitor enters an "
+                "email or a postcode to claim a reward, and the advertiser pays a "
+                "fixed amount once the lead is approved. The fourth asks for an "
+                "install of a gaming browser.",
+                "The lowest payout here is the one with the highest conversion rate, "
+                "and the highest payout has the lowest. That is the usual shape of "
+                "this feed: cheap leads convert often, bigger ones convert rarely.",
+            ]),
+            ("How Australian payouts work", [
+                "Each figure is the network's payout for one approved conversion, "
+                "not for one click. The advertiser reviews the lead and can decline "
+                "it, and a declined lead pays nothing.",
+                "Earnings per click is the network's average across its publishers. "
+                "It shows how the campaign has run for others, so use it to compare "
+                "campaigns and check your own sub-id report after the first few days.",
+            ]),
+            ("How to run one of these", [
+                'Pick a campaign, build a tracking link in the <a href="./#generator">'
+                "panel's link generator</a> with a sub-id for the placement, and put "
+                "it where Australian traffic already is. The sub-id is what tells you "
+                "which placement converted when you read the network's report.",
+            ]),
+        ],
+        "next": [
+            ("./", "The panel: every live offer and the link generator"),
+            ("highest-paying-offers.html", "The highest-paying offers in the feed"),
+            ("email-zip-offers.html", "Email and zip submit campaigns"),
+            ("uae-offers.html", "Every program that accepts UAE traffic"),
+        ],
+    }
+
+
 def sitemap(entries):
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -599,7 +680,8 @@ def main():
         assert o.get("trackingUrl"), "offer %s has no tracking URL" % o.get("id")
 
     specs = [page_uae(offers), page_shopping(offers), page_europe(offers),
-             page_kuwait(offers), page_qatar(offers), page_mobile_install(offers)]
+             page_kuwait(offers), page_mobile_install(offers),
+             page_australia(offers)]
     for spec in specs:
         assert "cpa" not in spec["slug"].lower(), spec["slug"]
         html = render(spec, offers)
@@ -611,8 +693,8 @@ def main():
 
     entries = [
         ("", TODAY, "daily", "1.0"),
-        ("kuwait-offers.html", TODAY, "weekly", "0.8"),
-        ("qatar-offers.html", TODAY, "weekly", "0.8"),
+        ("kuwait-offers.html", "2027-01-02", "weekly", "0.8"),
+        ("australia-offers.html", TODAY, "weekly", "0.8"),
         ("mobile-app-install-offers.html", TODAY, "weekly", "0.8"),
         ("uae-offers.html", "2027-01-01", "weekly", "0.8"),
         ("shopping-offers.html", "2027-01-01", "weekly", "0.8"),
@@ -624,6 +706,11 @@ def main():
         ("privacy.html", "2026-12-31", "yearly", "0.3"),
         ("terms.html", "2026-12-31", "yearly", "0.3"),
     ]
+    for slug, target in REDIRECTS.items():
+        with io.open(os.path.join(ROOT, slug), "w", encoding="utf-8") as f:
+            f.write(redirect_stub(target))
+        print("wrote %s -> %s" % (slug, target))
+
     with io.open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(sitemap(entries))
     print("wrote sitemap.xml (%d urls)" % len(entries))
